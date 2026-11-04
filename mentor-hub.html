@@ -1797,6 +1797,39 @@
         border-radius: var(--r-sm);
       }
 
+      .inp.err {
+        border-color: var(--crit);
+        box-shadow: 0 0 0 3.5px var(--crit-soft);
+      }
+      .check.err > span {
+        color: var(--crit);
+      }
+      .kpi.static {
+        cursor: default;
+      }
+      .kpi.static:hover {
+        box-shadow: var(--lift-1);
+      }
+      .kpi.static:active {
+        transform: none;
+      }
+      @media print {
+        #rail,
+        #protobar,
+        #toasts,
+        #scrim,
+        #toosmall,
+        .phead-tools {
+          display: none !important;
+        }
+        #shell,
+        #main {
+          display: block !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+      }
+
       /* ---------- modal / toast ---------- */
       #scrim {
         position: fixed;
@@ -2007,6 +2040,7 @@
       <div class="modal" id="modal"></div>
     </div>
     <div id="toasts" aria-live="polite"></div>
+    <input type="file" id="pf-photo" accept="image/*" hidden onchange="setPhoto(this)" />
 
     <div id="toosmall">
       <div class="in">
@@ -3338,7 +3372,7 @@
     </div>
     <div class="rail-user">
       <div class="ru-row">
-        <div class="ru-av">${initials(me.name)}</div>
+        <div class="ru-av" ${isM && state.photo ? `style="background:center/cover url('${state.photo}');color:transparent"` : ""}>${initials(me.name)}</div>
         <div class="ru-meta">
           <div class="ru-name">${esc(me.name)}</div>
           <div class="ru-role">${isM ? "Mentor — " + esc(me.region) : esc(me.role) + " — " + esc(me.region)}</div>
@@ -3454,18 +3488,29 @@
         return `<span class="chip ${STATUS_CLASS[s] || "mute"}">${label}</span>`;
       }
       function matRow(m) {
-        return `<a class="mat" href="#" onclick="event.preventDefault();toast('Opening ${esc(m.n)} in a new tab')">
+        let key = "",
+          idx = -1;
+        for (const k in MATERIALS) {
+          const i = MATERIALS[k].indexOf(m);
+          if (i >= 0) {
+            key = k;
+            idx = i;
+            break;
+          }
+        }
+        return `<a class="mat" href="#" onclick="event.preventDefault();openMaterial('${key}',${idx})">
     <div class="ft ${m.t}">${m.t === "slides" ? "SLIDE" : m.t === "video" ? "VIDEO" : m.t === "pdf" ? "PDF" : "DOC"}</div>
     <div class="grow"><div style="font-weight:600;font-size:13.5px">${esc(m.n)}</div><div class="tiny muted">${esc(m.s)}</div></div>
     ${ic("ext", "ext")}</a>`;
       }
       function kpi(o) {
-        return `<button class="kpi ${o.tone ? "is-" + o.tone : ""}" onclick="${o.act || "void 0"}">
+        const tag = o.act ? "button" : "div";
+        return `<${tag} class="kpi ${o.tone ? "is-" + o.tone : ""}${o.act ? "" : " static"}"${o.act ? ` onclick="${o.act}"` : ""}>
     <div class="cap">${ic(o.icon, "chev")}<span class="eyebrow">${esc(o.cap)}</span></div>
     <div class="v">${o.v}</div>
     <div class="d">${o.d}</div>
     ${o.pct != null ? `<div class="bar"><i style="width:${o.pct}%"></i></div>` : ""}
-  </button>`;
+  </${tag}>`;
       }
       function emptyState(icon, title, body) {
         return `<div class="empty">${ic(icon, "ic")}<h3>${esc(title)}</h3><p class="small muted">${esc(body)}</p></div>`;
@@ -3681,7 +3726,7 @@
         <button class="${mode === "list" ? "on" : ""}" onclick="state.view.b2='list';render()">List</button>
         <button class="${mode === "cal" ? "on" : ""}" onclick="state.view.b2='cal';render()">Calendar</button>
       </div>
-      <button class="btn" onclick="toast('Calendar feed URL copied — subscribe in Google Calendar')">${ic("cal")} Subscribe</button>`,
+      <button class="btn" onclick="copyFeed()">${ic("cal")} Subscribe</button>`,
           }) +
           (mode === "cal"
             ? calendarView(mine, (s) => `go('b3',{id:'${s.id}'})`)
@@ -3809,7 +3854,7 @@
     <div class="stack">
       <div class="card">
         <div class="card-h"><h3 class="grow">Logistics</h3>
-          <button class="btn sm" onclick="toast('Opening in Maps')">${ic("pin")} Open in Maps</button></div>
+          <button class="btn sm" onclick="openMaps('${sc.id}')">${ic("pin")} Open in Maps</button></div>
         <div class="card-b stack-s">
           <div class="kv"><span class="k">Address</span>${esc(sc.addr)}</div>
           <div class="kv"><span class="k">Access</span>${esc(sc.access)}</div>
@@ -3925,21 +3970,21 @@
         <input class="inp" id="sup1" placeholder="e.g. 30 printed nutrition worksheets"></div>
       <div class="field"><label>Quantity</label><input class="inp" id="sup2" placeholder="30"></div>
       <div class="field"><label>Anything else we should know?</label>
-        <textarea class="inp" style="min-height:64px" placeholder="Optional"></textarea></div>
+        <textarea class="inp" id="sup3" style="min-height:64px" placeholder="Optional"></textarea></div>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn pri" onclick="closeModal();toast('Request sent to your program manager')">Send request</button></div>`);
+      <button class="btn pri" onclick="if(need(['sup1'])){fileRequest('${id}','Supplies',val('sup1')+(val('sup2')?' — '+val('sup2'):''),val('sup3')||val('sup1'));toast('Request sent to your program manager')}">Send request</button></div>`);
       }
       function issueModal(id) {
         openModal(`<div class="modal-h"><h2>Report an issue</h2></div>
     <div class="modal-b">
       <div class="field"><label>What kind of issue?</label>
-        <select class="inp"><option>Site access</option><option>Materials missing or wrong</option><option>Group size or behaviour</option><option>Safety concern</option><option>Something else</option></select></div>
-      <div class="field"><label>Tell us what happened</label><textarea class="inp"></textarea></div>
+        <select class="inp" id="iss-type"><option>Site access</option><option>Materials missing or wrong</option><option>Group size or behaviour</option><option>Safety concern</option><option>Something else</option></select></div>
+      <div class="field"><label>Tell us what happened</label><textarea class="inp" id="iss-body"></textarea></div>
       <p class="tiny muted">A safety concern is routed to your regional manager immediately and follows the program escalation protocol.</p>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn pri" onclick="closeModal();toast('Issue raised — your manager has been notified')">Submit</button></div>`);
+      <button class="btn pri" onclick="if(need(['iss-body'])){fileRequest('${id}',val('iss-type')==='Safety concern'?'Safety concern':'Question',val('iss-type'),val('iss-body'));toast('Issue raised — your manager has been notified')}">Submit</button></div>`);
       }
       function cantMakeIt(id) {
         const s = session(id);
@@ -3947,12 +3992,12 @@
       <div class="small muted">${esc(school(s.school).name)} · ${fmt(s.date, "long")}</div></div>
     <div class="modal-b">
       <div class="field"><label>Why can't you make it?</label>
-        <select class="inp"><option>Class or exam conflict</option><option>Illness</option><option>Transport</option><option>Other commitment</option></select></div>
-      <div class="field"><label>Dates that would work instead</label><textarea class="inp" style="min-height:64px" placeholder="Optional — helps your manager find a slot faster"></textarea></div>
+        <select class="inp" id="rq-why"><option>Class or exam conflict</option><option>Illness</option><option>Transport</option><option>Other commitment</option></select></div>
+      <div class="field"><label>Dates that would work instead</label><textarea class="inp" id="rq-dates" style="min-height:64px" placeholder="Optional — helps your manager find a slot faster"></textarea></div>
       <p class="tiny muted">Your manager will either reassign this session or agree a new date with the school. The school is not notified until that is decided.</p>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn pri" onclick="closeModal();toast('Reschedule requested — your manager will respond today')">Send request</button></div>`);
+      <button class="btn pri" onclick="fileRequest('${id}','Reschedule','Unable to make ${fmt(s.date, "short")} — '+val('rq-why'),val('rq-dates')?'Dates that would work: '+val('rq-dates'):val('rq-why'));toast('Reschedule requested — your manager will respond today')">Send request</button></div>`);
       }
 
       /* ---------- B4 Post-session report ---------- */
@@ -4202,7 +4247,7 @@
             title: "Training",
             sub: `${done} of ${MODULES.length} required modules complete`,
             tools: `<span class="chip mute">Synced from Absorb LMS · 2 hours ago</span>
-           <button class="btn" onclick="toast('Opening Absorb LMS in a new tab')">${ic("ext")} Open LMS</button>`,
+           <button class="btn" onclick="lmsModal()">${ic("ext")} Open LMS</button>`,
           }) +
           `
     <div class="cols cols-60">
@@ -4221,7 +4266,7 @@
               <div class="tiny muted">Gates ${esc(lesson(g.s.lesson).title)} at ${esc(school(g.s.school).name)} on ${fmt(g.s.date, "long")}</div>
             </div>
             <span class="chip warn">${plural(daysFrom(g.s.date), "day")}</span>
-            <button class="btn sm pri" onclick="toast('Opening module in Absorb LMS')">Start ${ic("ext")}</button>
+            <button class="btn sm pri" onclick="lmsModal('${g.m}')">Start ${ic("ext")}</button>
           </div>`,
             )
             .join("")}
@@ -4240,7 +4285,7 @@
                 <td class="t2">${m.core ? "Core" : "Lesson-specific"}</td>
                 <td class="n">${m.mins} min</td>
                 <td>${has ? '<span class="chip ok">Complete</span>' : '<span class="chip warn">Not started</span>'}</td>
-                <td style="text-align:right"><button class="btn sm" onclick="toast('Opening in Absorb LMS')">${has ? "Review" : "Start"} ${ic("ext")}</button></td>
+                <td style="text-align:right"><button class="btn sm" onclick="lmsModal('${m.id}')">${has ? "Review" : "Start"} ${ic("ext")}</button></td>
               </tr>`;
             }).join("")}</tbody></table></div>
         </div>
@@ -4388,9 +4433,9 @@
             .join("")}
         </div>
         <div class="card-b" style="border-top:1px solid var(--border-soft)">
-          <textarea class="inp" style="min-height:70px" placeholder="Write a reply…"></textarea>
+          <textarea class="inp" id="th-reply" style="min-height:70px" placeholder="Write a reply…"></textarea>
           <div class="row" style="justify-content:flex-end;margin-top:9px">
-            <button class="btn pri" onclick="toast('Reply sent to the program team')">Send reply</button></div>
+            <button class="btn pri" onclick="sendThreadReply('${t.id}')">Send reply</button></div>
         </div>
       </div>
     </div>`
@@ -4400,13 +4445,13 @@
         openModal(`<div class="modal-h"><h2>New message</h2></div>
     <div class="modal-b">
       <div class="field"><label>What is this about?</label>
-        <select class="inp"><option>Logistics</option><option>Materials</option><option>Payment</option><option>Scheduling</option><option>Safety concern</option><option>Something else</option></select>
+        <select class="inp" id="nt-cat"><option>Logistics</option><option>Materials</option><option>Payment</option><option>Scheduling</option><option>Safety concern</option><option>Something else</option></select>
         <span class="hint">This routes your message to the right person, so you are not waiting on the wrong inbox.</span></div>
-      <div class="field"><label>Subject</label><input class="inp" placeholder="Short summary"></div>
-      <div class="field"><label>Message</label><textarea class="inp"></textarea></div>
+      <div class="field"><label>Subject</label><input class="inp" id="nt-subj" placeholder="Short summary"></div>
+      <div class="field"><label>Message</label><textarea class="inp" id="nt-body"></textarea></div>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn pri" onclick="closeModal();toast('Message sent — typical reply within one business day')">Send</button></div>`);
+      <button class="btn pri" onclick="createThread()">Send</button></div>`);
       }
 
       /* ---------- B9 My Profile ---------- */
@@ -4437,17 +4482,17 @@
         ? `
       <div class="cols cols-60">
         <div class="card"><div class="card-b stack">
-          <div class="row"><div class="av lg">${initials(me.name)}</div>
-            <div class="grow"><button class="btn sm">Change photo</button>
+          <div class="row">${state.photo ? `<div class="av lg" style="background:center/cover url('${state.photo}')"></div>` : `<div class="av lg">${initials(me.name)}</div>`}
+            <div class="grow"><button class="btn sm" onclick="document.getElementById('pf-photo').click()">${state.photo ? "Change photo" : "Add photo"}</button>
               <div class="tiny muted" style="margin-top:4px">Shown to school contacts so they know who to expect</div></div></div>
           <div class="cols cols-2">
-            <div class="field"><label>Full name</label><input class="inp" value="${esc(me.name)}"></div>
-            <div class="field"><label>Phone</label><input class="inp" value="${esc(me.phone)}"></div>
-            <div class="field"><label>Email</label><input class="inp" value="${esc(me.email)}"></div>
-            <div class="field"><label>Home base</label><input class="inp" value="${esc(me.base)}"></div>
+            <div class="field"><label>Full name</label><input class="inp" id="pf-name" value="${esc(me.name)}"></div>
+            <div class="field"><label>Phone</label><input class="inp" id="pf-phone" value="${esc(me.phone)}"></div>
+            <div class="field"><label>Email</label><input class="inp" id="pf-email" value="${esc(me.email)}"></div>
+            <div class="field"><label>Home base</label><input class="inp" id="pf-base" value="${esc(me.base)}"></div>
           </div>
-          <div class="field"><label>Emergency contact</label><input class="inp" value="Ling Chen — (602) 555-0388"></div>
-          <div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="toast('Profile updated')">Save changes</button></div>
+          <div class="field"><label>Emergency contact</label><input class="inp" id="pf-emerg" value="${esc(state.emerg || "Ling Chen — (602) 555-0388")}"></div>
+          <div class="row" style="justify-content:flex-end"><button class="btn pri" onclick="saveProfile()">Save changes</button></div>
         </div></div>
         <div class="stack-s">
           <div class="card">
@@ -4577,7 +4622,7 @@
             s.state === "Complete"
               ? ""
               : s.where === "internal"
-                ? `<button class="btn sm pri" onclick="go('${s.id === "o1" ? "a3" : s.id === "o6" ? "a4" : "a2"}')">${s.state === "Not started" ? "Start" : "Continue"}</button>`
+                ? `<button class="btn sm pri" onclick="${{ o1: "go('a3')", o6: "go('a4')", o7: "state.tab.b9='details';go('b9')" }[s.id] || "go('a2')"}">${s.state === "Not started" ? "Start" : "Continue"}</button>`
                 : `<button class="btn sm" onclick="advanceStep('${s.id}')">Open ${esc(s.sys)} ${ic("ext")}</button>`
           }
         </div>`,
@@ -4628,9 +4673,9 @@
             <p style="margin-top:9px"><b>4. Retention.</b> Session photographs are retained for the period set by the program and deleted automatically thereafter. A parent, guardian or school may request removal of a specific image at any time.</p>
             <p style="margin-top:9px"><b>5. Reporting.</b> If you become aware that an image has been captured or shared outside this policy, tell your regional program manager the same day.</p>
           </div>
-          <label class="check"><input type="checkbox" id="ack1"><span>I have read the media release and photo policy ${esc(p.v)} in full, and I understand it applies to every session I deliver.</span></label>
+          <label class="check"><input type="checkbox" id="ack-${p.id}" onchange="this.parentNode.classList.remove('err')"><span>I have read the media release and photo policy ${esc(p.v)} in full, and I understand it applies to every session I deliver.</span></label>
           <div class="cols cols-2">
-            <div class="field"><label>Type your full name</label><input class="inp" placeholder="Maya Chen"></div>
+            <div class="field"><label>Type your full name</label><input class="inp" id="sig-${p.id}" placeholder="Maya Chen"></div>
             <div class="field"><label>Date</label><input class="inp" value="${fmt(TODAY, "long")}" disabled></div>
           </div>
           <div class="row" style="justify-content:flex-end">
@@ -4646,6 +4691,14 @@
       };
       function signPolicy(id) {
         const p = POLICIES.find((x) => x.id === id);
+        const box = document.getElementById("ack-" + id);
+        if (box && !box.checked) {
+          box.parentNode.classList.add("err");
+          box.focus();
+          return;
+        }
+        if (!need(["sig-" + id])) return;
+        if (p.acked != null) p.acked = Math.min(MENTORS.length, p.acked + 1);
         p.current = true;
         p.signed = iso(TODAY);
         toast("Policy acknowledged and recorded");
@@ -4687,8 +4740,9 @@
               <div class="small muted" style="display:flex;align-items:center">${b}</div>
               ${days
                 .map((d) => {
-                  const on = (preset[d] || []).includes(bi);
-                  return `<button class="btn sm" onclick="toast('Availability updated')" style="height:36px;justify-content:center;border-radius:8px;${on ? "background:var(--accent-fill);border-color:transparent;color:var(--accent-text)" : "color:var(--label-3)"}">${on ? "Free" : "—"}</button>`;
+                  const av = state.avail || (state.avail = JSON.parse(JSON.stringify(preset)));
+                  const on = (av[d] || []).includes(bi);
+                  return `<button class="btn sm" onclick="toggleAvail('${d}',${bi})" style="height:36px;justify-content:center;border-radius:8px;${on ? "background:var(--accent-fill);border-color:transparent;color:var(--accent-text)" : "color:var(--label-3)"}">${on ? "Free" : "—"}</button>`;
                 })
                 .join("")}`,
               )
@@ -4699,7 +4753,7 @@
       <div class="cols cols-2">
         <div class="card"><div class="card-b stack-s">
           <div class="field"><label>Maximum sessions per month</label>
-            <div class="stepper"><button>−</button><input value="10"><button>+</button></div></div>
+            <div class="stepper"><button type="button" onclick="step(this,-1,1)">−</button><input value="10"><button type="button" onclick="step(this,1,1)">+</button></div></div>
           <div class="field"><label>Home base</label><input class="inp" value="Phoenix, AZ"></div>
         </div></div>
         <div class="card"><div class="card-b stack-s">
@@ -4712,7 +4766,7 @@
       <div class="mono-note">This is what makes capacity-aware assignment possible. Without it, a manager can only see how many sessions someone already has, not whether they are actually free.</div>
       <div class="row" style="justify-content:flex-end">
         <button class="btn" onclick="go('b1')">Cancel</button>
-        <button class="btn pri" onclick="toast('Availability saved');go('b1')">Save availability</button></div>
+        <button class="btn pri" onclick="saveAvailability()">Save availability</button></div>
     </div>`
         );
       };
@@ -5066,28 +5120,60 @@
           }) + body
         );
       };
+      const SERIES = {
+        all: ["l1", "l2", "l3", "l4", "l5", "l6"],
+        digital: ["l1", "l4", "l6"],
+      };
       function seriesModal() {
+        const sch = SCHOOLS.filter(
+          (s) => state.region === "All" || s.region === state.region,
+        );
         openModal(`<div class="modal-h"><h2>Create a session series</h2>
       <div class="small muted">For a school receiving a full curriculum sequence</div></div>
     <div class="modal-b">
-      <div class="field"><label>School</label><select class="inp">${SCHOOLS.map((s) => `<option>${esc(s.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>School</label><select class="inp" id="sr-school">${sch.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div>
       <div class="field"><label>Curriculum sequence</label>
-        <select class="inp"><option>Full health &amp; wellness sequence — 6 lessons</option><option>Digital wellbeing pathway — 3 lessons</option><option>Custom selection</option></select></div>
+        <select class="inp" id="sr-seq" onchange="document.getElementById('sr-go').textContent='Create '+SERIES[this.value].length+' sessions'"><option value="all">Full health &amp; wellness sequence — 6 lessons</option><option value="digital">Digital wellbeing pathway — 3 lessons</option></select></div>
       <div class="cols cols-2">
-        <div class="field"><label>Starts</label><input class="inp" type="date" value="2026-09-15"></div>
-        <div class="field"><label>Repeats</label><select class="inp"><option>Weekly</option><option>Fortnightly</option></select></div>
+        <div class="field"><label>Starts</label><input class="inp" type="date" id="sr-start" value="2026-09-15"></div>
+        <div class="field"><label>Repeats</label><select class="inp" id="sr-rep"><option value="7">Weekly</option><option value="14">Fortnightly</option></select></div>
       </div>
       <div class="field"><label>Assign a mentor to the whole series?</label>
-        <select class="inp"><option>Decide per session later</option>${MENTORS.slice(
-          0,
-          6,
+        <select class="inp" id="sr-mentor"><option value="">Decide per session later</option>${MENTORS.filter(
+          (m) => state.region === "All" || m.region === state.region,
         )
-          .map((m) => `<option>${esc(m.name)}</option>`)
+          .map((m) => `<option value="${m.id}">${esc(m.name)}</option>`)
           .join("")}</select></div>
       <p class="tiny muted">Creating six sessions one at a time is how staff end up back in the spreadsheet. This is the path that stops that.</p>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
-      <button class="btn pri" onclick="closeModal();toast('6 sessions created as drafts — assign mentors from the dashboard')">Create 6 sessions</button></div>`);
+      <button class="btn pri" id="sr-go" onclick="createSeries()">Create 6 sessions</button></div>`);
+      }
+      function createSeries() {
+        if (!need(["sr-school", "sr-start"])) return;
+        const lessons = SERIES[val("sr-seq")];
+        const start = parseLocal(val("sr-start"));
+        const gap = parseInt(val("sr-rep"), 10);
+        const m = val("sr-mentor") || null;
+        lessons.forEach((lid, i) =>
+          SESSIONS.push({
+            id: "n" + Date.now() + i,
+            school: val("sr-school"),
+            mentor: m,
+            lesson: lid,
+            date: new Date(start.getTime() + i * gap * 86400000),
+            time: "3:30–4:45 PM",
+            expected: 22,
+            status: m ? "Scheduled" : "Draft",
+          }),
+        );
+        closeModal();
+        render();
+        toast(
+          m
+            ? `${lessons.length} sessions scheduled with ${mentor(m).name}`
+            : `${lessons.length} sessions created as drafts — they wait in Needs attention until a mentor is assigned`,
+        );
       }
 
       /* ---------- C3 Schedule a session / assign mentor ---------- */
@@ -5142,8 +5228,8 @@
             ${sc ? `<span class="hint">${esc(sc.region)} region · ${esc(sc.district)} · usual window ${esc(sc.window)}</span>` : ""}
           </div>
           <div class="cols cols-2">
-            <div class="field"><label>Date</label><input class="inp" type="date" value="${existing ? iso(existing.date) : "2026-09-17"}"></div>
-            <div class="field"><label>Time</label><input class="inp" value="${existing ? esc(existing.time) : "3:30–4:45 PM"}"></div>
+            <div class="field"><label>Date</label><input class="inp" type="date" value="${state.view.c3date || (existing ? isoLocal(existing.date) : "2026-09-17")}" oninput="state.view.c3date=this.value"></div>
+            <div class="field"><label>Time</label><input class="inp" value="${esc(state.view.c3time || (existing ? existing.time : "3:30–4:45 PM"))}" oninput="state.view.c3time=this.value"></div>
           </div>
           <div class="field"><label>Lesson</label>
             <select class="inp" onchange="state.view.c3lesson=this.value;render()">
@@ -5152,9 +5238,9 @@
             <span class="hint">Requires ${l.req.length} training modules, including ${esc(modName(l.req[l.req.length - 1]))}.</span>
           </div>
           <div class="field"><label>Students expected</label>
-            <div class="stepper"><button>−</button><input value="${existing ? existing.expected : 22}"><button>+</button></div></div>
+            <div class="stepper"><button type="button" onclick="step(this,-1,1)">−</button><input value="${state.view.c3exp || (existing ? existing.expected : 22)}" oninput="state.view.c3exp=this.value"><button type="button" onclick="step(this,1,1)">+</button></div></div>
           <div class="field"><label>Notes for the mentor</label>
-            <textarea class="inp" style="min-height:70px" placeholder="Anything specific about this group, this room, or this visit"></textarea></div>
+            <textarea class="inp" style="min-height:70px" placeholder="Anything specific about this group, this room, or this visit" oninput="state.view.c3notes=this.value">${esc(state.view.c3notes || "")}</textarea></div>
         </div>
       </div>
 
@@ -5205,7 +5291,7 @@
         </div>`
             : sc
               ? `<div class="card-b" style="border-top:1px solid var(--border-soft)">
-          <button class="btn wide" onclick="toast('Saved as a draft — it will appear in Needs attention until a mentor is assigned')">Save as unassigned draft</button>
+          <button class="btn wide" onclick="saveDraftSession('${p.id || ""}','${schoolId}','${lessonId}')">Save as unassigned draft</button>
         </div>`
               : ""
         }
@@ -5213,25 +5299,49 @@
     </div>`
         );
       };
-      function confirmSchedule(id, mentorId, schoolId, lessonId) {
+      function c3Fields() {
+        return {
+          date: state.view.c3date ? parseLocal(state.view.c3date) : null,
+          time: state.view.c3time || null,
+          expected: parseInt(state.view.c3exp, 10) || null,
+        };
+      }
+      function resetC3() {
+        ["c3mentor", "c3school", "c3lesson", "c3date", "c3time", "c3exp", "c3notes"].forEach(
+          (k) => (state.view[k] = ""),
+        );
+      }
+      function upsertSession(id, schoolId, mentorId, lessonId, status) {
+        const f = c3Fields();
         if (id) {
           const s = session(id);
           s.mentor = mentorId;
-          s.status = "Scheduled";
+          s.lesson = lessonId;
+          s.status = status;
+          if (f.date) s.date = f.date;
+          if (f.time) s.time = f.time;
+          if (f.expected) s.expected = f.expected;
         } else {
           SESSIONS.push({
             id: "n" + Date.now(),
             school: schoolId,
             mentor: mentorId,
             lesson: lessonId,
-            date: new Date(2026, 8, 17),
-            time: "3:30–4:45 PM",
-            expected: 22,
-            status: "Scheduled",
+            date: f.date || new Date(2026, 8, 17),
+            time: f.time || "3:30–4:45 PM",
+            expected: f.expected || 22,
+            status,
           });
         }
-        state.view.c3mentor = "";
-        state.view.c3school = "";
+        resetC3();
+      }
+      function saveDraftSession(id, schoolId, lessonId) {
+        upsertSession(id, schoolId, null, lessonId, "Draft");
+        toast("Saved as a draft — it sits in Needs attention until a mentor is assigned");
+        go("c1");
+      }
+      function confirmSchedule(id, mentorId, schoolId, lessonId) {
+        upsertSession(id, schoolId, mentorId, lessonId, "Scheduled");
         toast(
           `Session scheduled — ${mentor(mentorId).name} notified by email and SMS`,
         );
@@ -5257,7 +5367,7 @@
             sub: `${fmt(s.date, "long")} · ${s.time} · ${l.title}`,
             tools:
               statusChip(s.status) +
-              `<button class="btn" onclick="toast('Edit form opened')">Edit</button>`,
+              `<button class="btn" onclick="sessionEditModal('${s.id}')">Edit</button>`,
           }) +
           `
     <div class="cols cols-60">
@@ -5323,8 +5433,8 @@
               <p class="tiny muted" style="margin-top:7px">Every view of a session photo is recorded against your account. Retention is set in Settings.</p></div>`
                 : ""
             }
-            <div class="row"><button class="btn sm" onclick="toast('Correction requested from the mentor')">Request a correction</button>
-              <button class="btn sm" onclick="toast('Report exported')">${ic("down")} Export</button></div>
+            <div class="row"><button class="btn sm" onclick="correctionModal('${s.id}')">Request a correction</button>
+              <button class="btn sm" onclick="exportSessionReport('${s.id}')">${ic("down")} Export</button></div>
           </div>
         </div>`
             : s.status === "Delivered"
@@ -5390,9 +5500,9 @@
         <div class="card">
           <div class="card-h"><h3 class="grow">Actions</h3></div>
           <div class="card-b stack-xs">
-            <button class="btn wide" onclick="toast('Message sent to the mentor')">Message the mentor</button>
-            <button class="btn wide" onclick="toast('Reschedule flow opened')">Reschedule</button>
-            <button class="btn wide danger" onclick="toast('Session cancelled and the school notified')">Cancel session</button>
+            ${s.mentor ? `<button class="btn wide" onclick="messageModal('${s.mentor}','About ${esc(sc.name)} on ${fmt(s.date, "short")}')">Message the mentor</button>` : ""}
+            <button class="btn wide" onclick="rescheduleModal('${s.id}')">${s.status === "Cancelled" ? "Reinstate on a new date" : "Reschedule"}</button>
+            ${s.status !== "Cancelled" ? `<button class="btn wide danger" onclick="cancelSessionModal('${s.id}')">Cancel session</button>` : ""}
           </div>
         </div>
       </div>
@@ -5425,7 +5535,7 @@
           head({
             title: "Mentors",
             sub: `${all.length} in ${state.region === "All" ? "the program" : "the " + state.region + " region"}`,
-            tools: `<button class="btn" onclick="toast('Roster exported to CSV')">${ic("down")} Export</button>
+            tools: `<button class="btn" onclick="exportRoster()">${ic("down")} Export</button>
            <button class="btn pri" onclick="inviteModal()">${ic("plus")} Invite mentor</button>`,
           }) +
           `
@@ -5519,8 +5629,8 @@
             crumb: [{ t: "Mentors", s: "c5" }, { t: m.name }],
             title: m.name,
             sub: `${m.region} region · ${m.base} · joined ${m.joined}`,
-            tools: `<button class="btn" onclick="toast('Message composer opened')">Message</button>
-           <button class="btn" onclick="toast('Edit form opened')">Edit</button>`,
+            tools: `<button class="btn" onclick="messageModal('${m.id}')">Message</button>
+           <button class="btn" onclick="mentorEditModal('${m.id}')">Edit</button>`,
           }) +
           `
     <div class="tabs">${[
@@ -5623,7 +5733,7 @@
             <span class="chip ${m.onboard === "Complete" ? "ok" : "info"}">${esc(m.onboard)}</span></div>
           ${ONBOARD_STEPS.map((s, i) => {
             const st =
-              m.onboard === "Complete"
+              m.onboard === "Complete" || (state.verified || {})[m.id + ":" + i]
                 ? "Complete"
                 : i < 2
                   ? "Complete"
@@ -5635,7 +5745,7 @@
               <div class="grow"><div class="small" style="font-weight:600">${esc(s.name)}</div>
                 <div class="tiny muted">${s.sys ? esc(s.sys) : "In MentorHub"}</div></div>
               <span class="chip ${st === "Complete" ? "ok" : st === "Submitted" ? "info" : "mute"}">${st}</span>
-              ${st === "Submitted" ? `<button class="btn sm" onclick="toast('Marked verified by Dana Ruiz')">Verify</button>` : ""}
+              ${st === "Submitted" ? `<button class="btn sm" onclick="verifyStep('${m.id}',${i})">Verify</button>` : ""}
             </div>`;
           }).join("")}
           <div class="card-b" style="border-top:1px solid var(--border-soft)">
@@ -5695,8 +5805,8 @@
           head({
             title: "Schools",
             sub: `${list.length} sites across ${new Set(list.map((s) => s.district)).size} districts`,
-            tools: `<button class="btn" onclick="toast('School list exported to CSV')">${ic("down")} Export</button>
-           <button class="btn pri" onclick="toast('New school form opened')">${ic("plus")} Add school</button>`,
+            tools: `<button class="btn" onclick="exportSchools()">${ic("down")} Export</button>
+           <button class="btn pri" onclick="addSchoolModal()">${ic("plus")} Add school</button>`,
           }) +
           `
     <div class="card">
@@ -5786,7 +5896,7 @@
           <div class="card"><div class="card-b">
             <span class="eyebrow">Photo access</span>
             <p class="small muted" style="margin-top:6px">Session photos from this school are visible to the assigned mentor and Southwest region staff only. Every view is logged. Retention is set to 24 months.</p>
-            <button class="btn wide" style="margin-top:10px" onclick="toast('Export prepared — all data for this school')">${ic("down")} Export all data for this school</button>
+            <button class="btn wide" style="margin-top:10px" onclick="exportSchoolData('${sc.id}')">${ic("down")} Export all data for this school</button>
           </div></div>
         </div>
       </div>`
@@ -5869,7 +5979,7 @@
         head({
           title: "Lessons",
           sub: "The curriculum library, and how each lesson is actually performing",
-          tools: `<button class="btn pri" onclick="toast('New lesson form opened')">${ic("plus")} Add lesson</button>`,
+          tools: `<button class="btn pri" onclick="lessonFormModal()">${ic("plus")} Add lesson</button>`,
         }) +
         `
     <div class="card">
@@ -5912,7 +6022,7 @@
             crumb: [{ t: "Lessons", s: "c9" }, { t: l.title }],
             title: l.title,
             sub: `${l.topic} · grades ${l.grades} · ${l.mins} minutes`,
-            tools: `<button class="btn" onclick="toast('Edit form opened')">Edit lesson</button>`,
+            tools: `<button class="btn" onclick="lessonFormModal('${l.id}')">Edit lesson</button>`,
           }) +
           `
     <div class="cols cols-60">
@@ -5925,7 +6035,7 @@
         <div class="card">
           <div class="card-h"><h3 class="grow">Materials</h3>
             <button class="btn sm" onclick="toast('Link checker run — all materials reachable')">Check links</button>
-            <button class="btn sm" onclick="toast('Upload dialog opened')">${ic("plus")} Add</button></div>
+            <button class="btn sm" onclick="materialModal('${l.id}')">${ic("plus")} Add</button></div>
           <div class="card-b stack-xs">${MATERIALS[l.id].map(matRow).join("")}
             <div class="mono-note">Phase 1 links out to where these already live. Native hosting changes the storage, not this screen.</div></div>
         </div>
@@ -5963,6 +6073,714 @@
     </div>`
         );
       };
+    </script>
+
+    <script>
+      /* ==========================================================
+   Working actions: forms, exports and confirmations behind the
+   buttons that previously only showed a toast.
+   ========================================================== */
+
+      function val(id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : "";
+      }
+      /* mark empty required fields; returns true when all are filled */
+      function need(ids) {
+        let first = null;
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          const empty = !el || !el.value.trim();
+          if (el) el.classList.toggle("err", empty);
+          if (empty && el && !first) first = el;
+        });
+        if (first) first.focus();
+        return !first;
+      }
+      function isoLocal(dt) {
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      }
+      function parseLocal(v) {
+        const [y, m, dd] = v.split("-").map(Number);
+        return new Date(y, m - 1, dd);
+      }
+      function step(btn, n, min) {
+        const i = btn.parentNode.querySelector("input");
+        i.value = Math.max(min || 0, (parseInt(i.value, 10) || 0) + n);
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      function opts(list, sel) {
+        return list
+          .map((o) => {
+            const [v, lb] = Array.isArray(o) ? o : [o, o];
+            return `<option value="${esc(v)}" ${v === sel ? "selected" : ""}>${esc(lb)}</option>`;
+          })
+          .join("");
+      }
+      function modalFoot(primary, onclick, danger) {
+        return `<div class="modal-f"><button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn ${danger ? "danger" : "pri"}" onclick="${onclick}">${primary}</button></div>`;
+      }
+
+      /* ---------- downloads ---------- */
+      function downloadCSV(name, rows) {
+        const cell = (c) => {
+          const s = String(c == null ? "" : c);
+          return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const csv = rows.map((r) => r.map(cell).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        );
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      function slug(s) {
+        return String(s)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+      }
+      function exportRoster() {
+        const list = MENTORS.filter(
+          (m) => state.region === "All" || m.region === state.region,
+        );
+        downloadCSV("mentor-roster.csv", [
+          ["Name", "Email", "Phone", "Region", "Home base", "Joined", "Modules complete", "Background check expires", "Status"],
+          ...list.map((m) => [m.name, m.email, m.phone, m.region, m.base, m.joined, `${m.done.length}/${MODULES.length}`, m.bg, m.onboard === "Complete" ? "Active" : "Onboarding"]),
+        ]);
+        toast(`Roster exported — ${plural(list.length, "mentor")}`);
+      }
+      function exportSchools() {
+        const list = SCHOOLS.filter(
+          (s) => state.region === "All" || s.region === state.region,
+        );
+        downloadCSV("schools.csv", [
+          ["School", "District", "City", "State", "Region", "Status", "Site contact", "Contact email", "Contact phone", "Agreement"],
+          ...list.map((s) => [s.name, s.district, s.city, s.st, s.region, s.status, s.contact.name, s.contact.email, s.contact.phone, s.mou]),
+        ]);
+        toast(`School list exported — ${plural(list.length, "school")}`);
+      }
+      function exportSchoolData(id) {
+        const sc = school(id);
+        const on = SESSIONS.filter((s) => s.school === id).sort(
+          (a, b) => a.date - b.date,
+        );
+        downloadCSV(`${slug(sc.name)}-all-data.csv`, [
+          ["Date", "Time", "Lesson", "Mentor", "Status", "Expected", "Attended", "Activity", "Rating", "Photos", "Feedback"],
+          ...on.map((s) => {
+            const r = report(s.id) || {};
+            return [isoLocal(s.date), s.time, lesson(s.lesson).title, s.mentor ? mentor(s.mentor).name : "Unassigned", s.status, s.expected, r.attended, r.completed, r.rating, r.photos, r.text];
+          }),
+        ]);
+        toast(`Export downloaded — ${plural(on.length, "session")} at ${sc.name}`);
+      }
+      function exportSessionReport(id) {
+        const s = session(id),
+          r = report(id);
+        downloadCSV(`report-${slug(school(s.school).name)}-${isoLocal(s.date)}.csv`, [
+          ["School", "Date", "Lesson", "Mentor", "Expected", "Attended", "Activity", "Rating", "Photos", "Feedback", "Flag for staff"],
+          [school(s.school).name, isoLocal(s.date), lesson(s.lesson).title, mentor(s.mentor).name, s.expected, r.attended, r.completed, r.rating, r.photos, r.text, r.note || ""],
+        ]);
+        toast("Session report exported");
+      }
+      /* export whatever report table is on screen, exactly as shown */
+      function exportViewTable(name) {
+        const t = document.querySelector("#view table");
+        if (!t) return toast("Nothing to export in this view");
+        const rows = [...t.querySelectorAll("tr")].map((tr) =>
+          [...tr.children].map((c) => c.innerText.replace(/\s+/g, " ").trim()),
+        );
+        downloadCSV(name, rows);
+        toast(`Report exported — ${plural(rows.length - 1, "row")}`);
+      }
+      function exportPDF() {
+        toast("Choose “Save as PDF” in the print dialog");
+        setTimeout(() => window.print(), 350);
+      }
+
+      /* ---------- messaging ---------- */
+      function messageModal(mentorId, context) {
+        const m = mentor(mentorId);
+        openModal(`<div class="modal-h"><h2>Message ${esc(m.name)}</h2>
+      <div class="small muted">${esc(context || "Sent by email and SMS · reply lands in Requests")}</div></div>
+    <div class="modal-b">
+      <div class="field"><label>Message</label>
+        <textarea class="inp" id="msg1" style="min-height:96px" placeholder="Write to ${esc(m.name.split(" ")[0])}…"></textarea></div>
+      <label class="check"><input type="checkbox" checked><span>Also send as SMS to ${esc(m.phone)}</span></label>
+    </div>
+    ${modalFoot("Send message", `sendMessage('${mentorId}')`)}`);
+        setTimeout(() => document.getElementById("msg1").focus(), 60);
+      }
+      function sendMessage(mentorId) {
+        if (!need(["msg1"])) return;
+        closeModal();
+        toast(`Message sent to ${mentor(mentorId).name}`);
+      }
+
+      /* ---------- sessions ---------- */
+      function sessionEditModal(id) {
+        const s = session(id);
+        openModal(`<div class="modal-h"><h2>Edit session</h2>
+      <div class="small muted">${esc(school(s.school).name)}</div></div>
+    <div class="modal-b">
+      <div class="cols cols-2">
+        <div class="field"><label>Date</label><input class="inp" type="date" id="se-date" value="${isoLocal(s.date)}"></div>
+        <div class="field"><label>Time</label><input class="inp" id="se-time" value="${esc(s.time)}"></div>
+      </div>
+      <div class="field"><label>Lesson</label><select class="inp" id="se-lesson">${opts(LESSONS.map((l) => [l.id, l.title + " — " + l.topic]), s.lesson)}</select></div>
+      <div class="field"><label>Students expected</label>
+        <div class="stepper"><button type="button" onclick="step(this,-1,1)">−</button><input id="se-exp" value="${s.expected}"><button type="button" onclick="step(this,1,1)">+</button></div></div>
+      <p class="tiny muted">${s.mentor ? `${esc(mentor(s.mentor).name)} is notified of any change by email and SMS.` : "No mentor is assigned yet, so nobody is notified."}</p>
+    </div>
+    ${modalFoot("Save changes", `saveSession('${id}')`)}`);
+      }
+      function saveSession(id) {
+        if (!need(["se-date", "se-time", "se-exp"])) return;
+        const s = session(id);
+        s.date = parseLocal(val("se-date"));
+        s.time = val("se-time");
+        s.lesson = val("se-lesson");
+        s.expected = parseInt(val("se-exp"), 10) || s.expected;
+        closeModal();
+        render();
+        toast("Session updated");
+      }
+      function rescheduleModal(id) {
+        const s = session(id);
+        openModal(`<div class="modal-h"><h2>Reschedule session</h2>
+      <div class="small muted">${esc(school(s.school).name)} · currently ${fmt(s.date, "long")}, ${esc(s.time)}</div></div>
+    <div class="modal-b">
+      <div class="cols cols-2">
+        <div class="field"><label>New date</label><input class="inp" type="date" id="rs-date" value="${isoLocal(new Date(s.date.getTime() + 7 * 86400000))}"></div>
+        <div class="field"><label>Time</label><input class="inp" id="rs-time" value="${esc(s.time)}"></div>
+      </div>
+      <div class="field"><label>Reason</label><select class="inp"><option>School calendar change</option><option>Mentor unavailable</option><option>Room or site access</option><option>Other</option></select></div>
+      <span class="hint">The school's usual program window is ${esc(school(s.school).window)}.</span>
+      <label class="check"><input type="checkbox" checked><span>Notify ${s.mentor ? esc(mentor(s.mentor).name) + " and " : ""}${esc(school(s.school).contact.name)} at the school</span></label>
+    </div>
+    ${modalFoot("Reschedule", `doReschedule('${id}')`)}`);
+      }
+      function doReschedule(id) {
+        if (!need(["rs-date", "rs-time"])) return;
+        const s = session(id);
+        s.date = parseLocal(val("rs-date"));
+        s.time = val("rs-time");
+        if (s.status === "Cancelled") s.status = s.mentor ? "Scheduled" : "Draft";
+        closeModal();
+        render();
+        toast(`Rescheduled to ${fmt(s.date, "long")}`);
+      }
+      function cancelSessionModal(id) {
+        const s = session(id);
+        openModal(`<div class="modal-h"><h2>Cancel this session?</h2>
+      <div class="small muted">${esc(school(s.school).name)} · ${fmt(s.date, "long")}</div></div>
+    <div class="modal-b">
+      <div class="field"><label>Reason</label><select class="inp" id="cx-why"><option>School closed or event conflict</option><option>No mentor available</option><option>Low expected attendance</option><option>Weather or safety</option><option>Other</option></select></div>
+      <p class="small muted">${esc(school(s.school).contact.name)} at the school${s.mentor ? " and " + esc(mentor(s.mentor).name) : ""} will be notified. The session stays on record as cancelled.</p>
+    </div>
+    ${modalFoot("Cancel session", `doCancelSession('${id}')`, true).replace(">Cancel</button>", ">Keep it</button>")}`);
+      }
+      function doCancelSession(id) {
+        session(id).status = "Cancelled";
+        closeModal();
+        render();
+        toast("Session cancelled — the school has been notified");
+      }
+      function correctionModal(id) {
+        const s = session(id);
+        openModal(`<div class="modal-h"><h2>Request a correction</h2>
+      <div class="small muted">${esc(mentor(s.mentor).name)} · ${esc(school(s.school).name)} · ${fmt(s.date, "short")}</div></div>
+    <div class="modal-b">
+      <div class="field"><label>What needs correcting?</label><select class="inp"><option>Attendance count</option><option>Activity completion</option><option>Feedback is unclear</option><option>Photos</option><option>Something else</option></select></div>
+      <div class="field"><label>Note to the mentor</label><textarea class="inp" id="cr-note" placeholder="e.g. Attendance looks higher than the room holds — can you double-check?"></textarea></div>
+    </div>
+    ${modalFoot("Send request", `if(need(['cr-note'])){closeModal();toast('Correction requested from ${esc(mentor(s.mentor).name)}')}`)}`);
+      }
+
+      /* ---------- mentors ---------- */
+      function mentorEditModal(id) {
+        const m = mentor(id);
+        openModal(`<div class="modal-h"><h2>Edit ${esc(m.name)}</h2></div>
+    <div class="modal-b">
+      <div class="cols cols-2">
+        <div class="field"><label>Full name</label><input class="inp" id="me-name" value="${esc(m.name)}"></div>
+        <div class="field"><label>Home base</label><input class="inp" id="me-base" value="${esc(m.base)}"></div>
+        <div class="field"><label>Email</label><input class="inp" id="me-email" value="${esc(m.email)}"></div>
+        <div class="field"><label>Phone</label><input class="inp" id="me-phone" value="${esc(m.phone)}"></div>
+        <div class="field"><label>Region</label><select class="inp" id="me-region">${opts(REGIONS, m.region)}</select></div>
+        <div class="field"><label>Max sessions per month</label>
+          <div class="stepper"><button type="button" onclick="step(this,-1,1)">−</button><input id="me-cap" value="${m.cap}"><button type="button" onclick="step(this,1,1)">+</button></div></div>
+      </div>
+    </div>
+    ${modalFoot("Save changes", `saveMentor('${id}')`)}`);
+      }
+      function saveMentor(id) {
+        if (!need(["me-name", "me-email", "me-phone", "me-base"])) return;
+        const m = mentor(id);
+        m.name = val("me-name");
+        m.base = val("me-base");
+        m.email = val("me-email");
+        m.phone = val("me-phone");
+        m.region = val("me-region");
+        m.cap = parseInt(val("me-cap"), 10) || m.cap;
+        closeModal();
+        render();
+        toast("Mentor profile updated");
+      }
+
+      /* ---------- schools ---------- */
+      function addSchoolModal() {
+        openModal(`<div class="modal-h"><h2>Add a school</h2>
+      <div class="small muted">It starts as Onboarding until the agreement is signed</div></div>
+    <div class="modal-b">
+      <div class="field"><label>School name</label><input class="inp" id="as-name" placeholder="e.g. Desert Vista Middle School"></div>
+      <div class="cols cols-2">
+        <div class="field"><label>District</label><input class="inp" id="as-dist"></div>
+        <div class="field"><label>Region</label><select class="inp" id="as-region">${opts(REGIONS, state.region === "All" ? "Southwest" : state.region)}</select></div>
+        <div class="field"><label>City</label><input class="inp" id="as-city"></div>
+        <div class="field"><label>State</label><input class="inp" id="as-st" maxlength="2" placeholder="AZ"></div>
+      </div>
+      <div class="field"><label>Street address</label><input class="inp" id="as-addr"></div>
+      <div class="cols cols-2">
+        <div class="field"><label>Site contact</label><input class="inp" id="as-cn" placeholder="Name"></div>
+        <div class="field"><label>Contact email</label><input class="inp" id="as-ce" placeholder="name@school.org"></div>
+      </div>
+    </div>
+    ${modalFoot("Add school", "saveSchool()")}`);
+      }
+      function saveSchool() {
+        if (!need(["as-name", "as-dist", "as-city", "as-st"])) return;
+        const id = "sc" + Date.now();
+        const city = val("as-city"),
+          st = val("as-st").toUpperCase();
+        SCHOOLS.push({
+          id,
+          name: val("as-name"),
+          city,
+          st,
+          district: val("as-dist"),
+          region: val("as-region"),
+          addr: val("as-addr") || `${city}, ${st}`,
+          access: "To be confirmed with the site contact.",
+          window: "To be agreed",
+          contact: {
+            name: val("as-cn") || "To be confirmed",
+            role: "Site coordinator",
+            phone: "—",
+            email: val("as-ce") || "—",
+          },
+          mou: "Agreement pending",
+          status: "Onboarding",
+        });
+        closeModal();
+        toast(`${val("as-name") || "School"} added`);
+        go("c8", { id });
+      }
+      function schoolExportModal() {
+        openModal(`<div class="modal-h"><h2>Export data for a school</h2>
+      <div class="small muted">Every session, report and attendance figure on record</div></div>
+    <div class="modal-b">
+      <div class="field"><label>School</label><select class="inp" id="sx-school">${opts(SCHOOLS.map((s) => [s.id, s.name]))}</select></div>
+      <p class="tiny muted">Session photos are excluded from exports. The export itself is written to the audit log.</p>
+    </div>
+    ${modalFoot(ic("down") + " Download CSV", "closeModal();exportSchoolData(val('sx-school'))")}`);
+      }
+      function deleteStudentModal() {
+        openModal(`<div class="modal-h"><h2>Delete a student's data</h2>
+      <div class="small muted">Deletion is irreversible once approved</div></div>
+    <div class="modal-b">
+      <div class="field"><label>School</label><select class="inp">${opts(SCHOOLS.map((s) => [s.id, s.name]))}</select></div>
+      <div class="field"><label>Student identifier</label><input class="inp" id="ds-id" placeholder="Name or student ID as provided by the school"></div>
+      <div class="field"><label>Basis for the request</label><select class="inp"><option>Parent or guardian request</option><option>School request</option><option>Retention period ended</option></select></div>
+      <div class="alert crit" style="margin:0">${ic("warn", "ic")}<div class="txt">A second national administrator must approve before anything is deleted.</div></div>
+    </div>
+    ${modalFoot("Queue for approval", "if(need(['ds-id'])){closeModal();toast('Deletion request queued — awaiting a second approver')}", true)}`);
+      }
+
+      /* ---------- lessons ---------- */
+      function lessonFormModal(id) {
+        const l = id ? lesson(id) : null;
+        openModal(`<div class="modal-h"><h2>${l ? "Edit lesson" : "Add a lesson"}</h2></div>
+    <div class="modal-b">
+      <div class="field"><label>Title</label><input class="inp" id="lf-title" value="${l ? esc(l.title) : ""}" placeholder="e.g. Online Safety Basics"></div>
+      <div class="cols cols-3">
+        <div class="field"><label>Topic</label><input class="inp" id="lf-topic" value="${l ? esc(l.topic) : ""}" placeholder="Digital wellbeing"></div>
+        <div class="field"><label>Grades</label><input class="inp" id="lf-grades" value="${l ? esc(l.grades) : ""}" placeholder="6–8"></div>
+        <div class="field"><label>Minutes</label><input class="inp" id="lf-mins" type="number" min="10" step="5" value="${l ? l.mins : 45}"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea class="inp" id="lf-desc" style="min-height:64px">${l ? esc(l.desc) : ""}</textarea></div>
+      <div class="field"><label>Required training</label>
+        <div class="stack-xs" style="margin-top:2px">${MODULES.map((m) => `<label class="check"><input type="checkbox" name="lf-req" value="${m.id}" ${(l ? l.req.includes(m.id) : m.core) ? "checked" : ""}><span>${esc(m.name)}${m.core ? ' <span class="tiny muted">· core</span>' : ""}</span></label>`).join("")}</div></div>
+    </div>
+    ${modalFoot(l ? "Save changes" : "Add lesson", `saveLesson('${id || ""}')`)}`);
+      }
+      function saveLesson(id) {
+        if (!need(["lf-title", "lf-topic", "lf-grades", "lf-mins"])) return;
+        const req = [
+          ...document.querySelectorAll('input[name="lf-req"]:checked'),
+        ].map((i) => i.value);
+        const data = {
+          title: val("lf-title"),
+          topic: val("lf-topic"),
+          grades: val("lf-grades"),
+          mins: parseInt(val("lf-mins"), 10) || 45,
+          desc: val("lf-desc"),
+          req,
+        };
+        closeModal();
+        if (id) {
+          Object.assign(lesson(id), data);
+          render();
+          toast("Lesson updated");
+        } else {
+          const nid = "l" + Date.now();
+          LESSONS.push({ id: nid, obj: [], ...data });
+          MATERIALS[nid] = [];
+          toast(`${data.title} added to the library`);
+          go("c10", { id: nid });
+        }
+      }
+      function materialModal(lessonId) {
+        openModal(`<div class="modal-h"><h2>Add material</h2>
+      <div class="small muted">${esc(lesson(lessonId).title)}</div></div>
+    <div class="modal-b">
+      <div class="field"><label>Type</label><select class="inp" id="mt-type">${opts([["slides", "Slide deck"], ["pdf", "PDF"], ["video", "Video"], ["doc", "Handout or document"]], "slides")}</select></div>
+      <div class="field"><label>Name</label><input class="inp" id="mt-name" placeholder="e.g. Facilitator guide"></div>
+      <div class="field"><label>Link</label><input class="inp" id="mt-url" placeholder="https://drive.google.com/…"></div>
+      <span class="hint">Phase 1 links out to where the file already lives.</span>
+    </div>
+    ${modalFoot("Add material", `saveMaterial('${lessonId}')`)}`);
+      }
+      function saveMaterial(lessonId) {
+        if (!need(["mt-name", "mt-url"])) return;
+        const t = val("mt-type");
+        const host = (val("mt-url").match(/^(?:https?:\/\/)?([^/]+)/) || [])[1] || "Link";
+        MATERIALS[lessonId].push({ t, n: val("mt-name"), s: `${host} · added today` });
+        closeModal();
+        render();
+        toast("Material added");
+      }
+
+      /* ---------- settings ---------- */
+      function staffModal(id) {
+        const s = id ? STAFF.find((x) => x.id === id) : null;
+        openModal(`<div class="modal-h"><h2>${s ? "Edit " + esc(s.name) : "Add a staff member"}</h2></div>
+    <div class="modal-b">
+      <div class="field"><label>Full name</label><input class="inp" id="sf-name" value="${s ? esc(s.name) : ""}"></div>
+      <div class="field"><label>Email</label><input class="inp" id="sf-email" value="${s ? esc(s.email) : ""}" placeholder="name@example.org"></div>
+      <div class="cols cols-2">
+        <div class="field"><label>Role</label><select class="inp" id="sf-role">${opts(["Program manager", "National admin"], s ? s.role : "Program manager")}</select></div>
+        <div class="field"><label>Region scope</label><select class="inp" id="sf-region">${opts([["All", "All regions"], ...REGIONS], s ? s.region : "Southwest")}</select></div>
+      </div>
+      ${s ? "" : '<p class="tiny muted">They receive a sign-in link valid for 7 days.</p>'}
+    </div>
+    ${modalFoot(s ? "Save changes" : "Send invite", `saveStaff('${id || ""}')`)}`);
+      }
+      function saveStaff(id) {
+        if (!need(["sf-name", "sf-email"])) return;
+        const data = {
+          name: val("sf-name"),
+          email: val("sf-email"),
+          role: val("sf-role"),
+          region: val("sf-region"),
+        };
+        if (id) Object.assign(STAFF.find((x) => x.id === id), data);
+        else STAFF.push({ id: "s" + Date.now(), ...data });
+        closeModal();
+        render();
+        toast(id ? "Staff account updated" : `Invite sent to ${data.email}`);
+      }
+      function ruleModal(i) {
+        const r = NOTIFY_RULES[i];
+        openModal(`<div class="modal-h"><h2>Edit notification rule</h2>
+      <div class="small muted">${esc(r.t)}</div></div>
+    <div class="modal-b">
+      <div class="field"><label>Recipient</label><select class="inp" id="nr-who">${opts(["Mentor", "Regional manager", "Mentor and manager", "All mentors"], r.who)}</select></div>
+      <div class="field"><label>Timing</label><input class="inp" id="nr-when" value="${esc(r.when)}"></div>
+      <div class="field"><label>Channels</label>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="nr-email" ${r.email ? "checked" : ""}><span>Email</span></label>
+          <label class="check"><input type="checkbox" id="nr-sms" ${r.sms ? "checked" : ""}><span>SMS</span></label>
+        </div></div>
+    </div>
+    ${modalFoot("Save rule", `saveRule(${i})`)}`);
+      }
+      function saveRule(i) {
+        if (!need(["nr-when"])) return;
+        const r = NOTIFY_RULES[i];
+        r.who = val("nr-who");
+        r.when = val("nr-when");
+        r.email = document.getElementById("nr-email").checked;
+        r.sms = document.getElementById("nr-sms").checked;
+        closeModal();
+        render();
+        toast("Notification rule saved");
+      }
+      function integrationModal(name, status, note) {
+        const live = status === "Connected";
+        openModal(`<div class="modal-h"><h2>${esc(name)}</h2>
+      <div class="small muted">${esc(note)}</div></div>
+    <div class="modal-b">
+      ${
+        live
+          ? `<div class="field"><label>Sync frequency</label><select class="inp"><option>Every hour</option><option selected>Every 2 hours</option><option>Nightly</option></select></div>
+      <div class="field"><label>Last successful sync</label><div class="small">Today, 8:00 AM · no errors</div></div>`
+          : `<div class="field"><label>Link-out URL</label><input class="inp" value="https://app.${slug(name)}.com"></div>
+      <p class="tiny muted">No API on the current plan, so staff confirm status manually and the platform records who confirmed and when.</p>`
+      }
+    </div>
+    <div class="modal-f">
+      ${live ? `<button class="btn" onclick="toast('${esc(name)} connection OK — last sync just now')">Test connection</button>` : ""}
+      <span class="grow"></span>
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="closeModal();toast('${esc(name)} settings saved')">Save</button></div>`);
+      }
+      function publishPolicyModal() {
+        openModal(`<div class="modal-h"><h2>Publish a policy version</h2>
+      <div class="small muted">Every mentor is asked to re-acknowledge</div></div>
+    <div class="modal-b">
+      <div class="field"><label>Policy</label><select class="inp" id="pp-id" onchange="document.getElementById('pp-v').value=nextVersion(this.value)">${opts(POLICIES.map((p) => [p.id, p.name + " — currently " + p.v]))}</select></div>
+      <div class="field"><label>New version</label><input class="inp" id="pp-v" value="${nextVersion(POLICIES[0].id)}"></div>
+      <div class="field"><label>Document link</label><input class="inp" id="pp-url" placeholder="https://drive.google.com/…"></div>
+      <div class="field"><label>What changed</label><textarea class="inp" id="pp-note" style="min-height:60px" placeholder="Shown to mentors above the acknowledgment"></textarea></div>
+    </div>
+    ${modalFoot("Publish", "publishPolicy()")}`);
+      }
+      function nextVersion(pid) {
+        const p = POLICIES.find((x) => x.id === pid);
+        const [maj, min] = p.v.replace("v", "").split(".").map(Number);
+        return `v${maj}.${(min || 0) + 1}`;
+      }
+      function publishPolicy() {
+        if (!need(["pp-v", "pp-url"])) return;
+        const p = POLICIES.find((x) => x.id === val("pp-id"));
+        (p.history = p.history || []).unshift({ v: p.v, at: p.signed });
+        p.v = val("pp-v");
+        p.signed = isoLocal(TODAY);
+        p.current = false;
+        p.acked = 0;
+        closeModal();
+        render();
+        toast(`${p.name} ${p.v} published — ${MENTORS.length} mentors asked to re-acknowledge`);
+      }
+      function policyHistoryModal(pid) {
+        const p = POLICIES.find((x) => x.id === pid);
+        const [maj, min] = p.v.replace("v", "").split(".").map(Number);
+        const older = (p.history || []).concat(
+          Array.from({ length: Math.min(3, min || 0) }, (_, k) => {
+            const dt = new Date(p.signed);
+            dt.setMonth(dt.getMonth() - 6 * (k + 1));
+            return { v: `v${maj}.${(min || 0) - k - 1}`, at: isoLocal(dt) };
+          }),
+        );
+        const rows = [{ v: p.v, at: p.signed, cur: true }, ...older.filter((o, i, a) => a.findIndex((x) => x.v === o.v) === i && o.v !== p.v)];
+        openModal(`<div class="modal-h"><h2>${esc(p.name)}</h2><div class="small muted">Version history</div></div>
+    <div class="modal-b" style="padding:0">
+      <table class="t"><thead><tr><th>Version</th><th>Published</th><th>Status</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><td class="t1">${esc(r.v)}</td><td class="n">${esc(r.at)}</td><td>${r.cur ? '<span class="chip ok">Current</span>' : '<span class="chip mute">Superseded</span>'}</td></tr>`).join("")}</tbody></table>
+    </div>
+    <div class="modal-f"><button class="btn pri" onclick="closeModal()">Done</button></div>`);
+      }
+    
+      const NOTIFY_RULES = [
+        { t: "Session assigned", who: "Mentor", when: "Immediately", email: true, sms: true },
+        { t: "Session reminder", who: "Mentor", when: "48 hours and 2 hours before", email: true, sms: true },
+        { t: "Training incomplete for an upcoming session", who: "Mentor", when: "5 days before, then daily", email: true, sms: true },
+        { t: "Session delivered, report not submitted", who: "Mentor", when: "2h, then 24h, then 48h", email: true, sms: true },
+        { t: "Report still missing", who: "Regional manager", when: "72 hours", email: true, sms: true },
+        { t: "Session unassigned with date approaching", who: "Regional manager", when: "7 days before", email: true, sms: true },
+        { t: "Request submitted", who: "Regional manager", when: "Immediately", email: true, sms: true },
+        { t: "Background check expiring", who: "Mentor and manager", when: "60 and 30 days before", email: true, sms: true },
+        { t: "Policy version updated", who: "All mentors", when: "On publish", email: true, sms: true },
+      ];
+      function verifyStep(mentorId, i) {
+        state.verified = state.verified || {};
+        state.verified[mentorId + ":" + i] = true;
+        const me = STAFF.find((x) => x.id === state.me);
+        render();
+        toast(`Marked verified by ${me ? me.name : "staff"}`);
+      }
+      function toggleAvail(d, bi) {
+        const a = (state.avail[d] = state.avail[d] || []);
+        const k = a.indexOf(bi);
+        if (k >= 0) a.splice(k, 1);
+        else a.push(bi);
+        render();
+      }
+
+      function fileRequest(sessionId, type, subject, body) {
+        const s = session(sessionId);
+        REQUESTS.unshift({
+          id: "q" + Date.now(),
+          type,
+          mentor: state.me,
+          school: s.school,
+          subject,
+          body: body || subject,
+          status: "New",
+          age: 0,
+          region: school(s.school).region,
+        });
+        closeModal();
+        render();
+      }
+      function copyFeed() {
+        const url = `https://mentorhub.app/cal/${slug(mentor(state.me).name)}.ics`;
+        try {
+          navigator.clipboard.writeText(url).catch(() => {});
+        } catch (e) {}
+        toast("Calendar feed URL copied — paste it into Google Calendar › Other calendars › From URL");
+      }
+      function openMaps(schoolId) {
+        const sc = school(schoolId);
+        window.open(
+          "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(sc.addr),
+          "_blank",
+          "noopener",
+        );
+      }
+      const MAT_HOST = { slides: "Google Slides", pdf: "Google Drive", doc: "Google Drive", video: "YouTube" };
+      function openMaterial(key, idx) {
+        const m = MATERIALS[key][idx],
+          l = lesson(key);
+        const pages = parseInt((m.s.match(/(\d+)\s*(slides|pages|page)/) || [])[1], 10) || 1;
+        const slides = [l.title, ...l.obj, "Activity", "Wrap-up and questions"];
+        let body;
+        if (m.t === "slides") {
+          body = `<div style="aspect-ratio:16/9;border-radius:10px;background:var(--brand-soft);border:1px solid var(--brand-line);display:flex;flex-direction:column;justify-content:center;padding:22px 26px">
+            <div class="eyebrow" id="sl-cap">${esc(l.topic)}</div>
+            <div id="sl-body" style="font-family:var(--font-d);font-size:21px;font-weight:700;margin-top:6px;line-height:1.25">${esc(slides[0])}</div></div>
+          <div class="row" style="justify-content:center;gap:12px">
+            <button class="btn sm" id="sl-prev" onclick="slideStep(-1)" disabled>‹ Prev</button>
+            <span class="num small"><span id="sl-n">1</span> / ${pages}</span>
+            <button class="btn sm" id="sl-next" onclick="slideStep(1)" ${pages > 1 ? "" : "disabled"}>Next ›</button></div>`;
+          window._slides = { n: 1, max: pages, text: slides, topic: l.topic };
+        } else if (m.t === "video") {
+          body = `<div id="vid" style="aspect-ratio:16/9;border-radius:10px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px">
+            <button class="btn" style="border-radius:999px;width:56px;height:56px;justify-content:center" onclick="playVideo()" aria-label="Play">▶</button>
+            <div class="tiny" style="opacity:.7">${esc(m.s)}</div></div>`;
+        } else {
+          body = `<div style="border:1px solid var(--border);border-radius:8px;padding:22px 24px;background:#fff;color:#222;max-height:300px;overflow-y:auto">
+            <div class="eyebrow">${esc(l.title)}</div>
+            <div style="font-weight:700;font-size:17px;margin:4px 0 10px">${esc(m.n)}</div>
+            <p class="small">${esc(l.desc)}</p>
+            <div class="small" style="font-weight:600;margin-top:10px">Students will be able to</div>
+            <ul class="small" style="margin:4px 0 0;padding-left:18px">${l.obj.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+            <div class="tiny muted" style="margin-top:14px">Page 1 of ${pages}</div></div>`;
+        }
+        openModal(`<div class="modal-h"><h2>${esc(m.n)}</h2><div class="small muted">${esc(l.title)} · ${esc(m.s)}</div></div>
+    <div class="modal-b">${body}</div>
+    <div class="modal-f"><span class="tiny muted grow" style="align-self:center">Preview · opens in ${MAT_HOST[m.t] || "a new tab"} in the live platform</span>
+      <button class="btn pri" onclick="closeModal()">Done</button></div>`);
+      }
+      function slideStep(n) {
+        const s = window._slides;
+        s.n = Math.min(s.max, Math.max(1, s.n + n));
+        document.getElementById("sl-n").textContent = s.n;
+        document.getElementById("sl-prev").disabled = s.n === 1;
+        document.getElementById("sl-next").disabled = s.n === s.max;
+        document.getElementById("sl-body").textContent =
+          s.text[Math.min(s.n - 1, s.text.length - 1)] + (s.n > s.text.length ? " (cont.)" : "");
+      }
+      function playVideo() {
+        document.getElementById("vid").innerHTML = `<div class="tiny" style="opacity:.8">Playing preview…</div>
+          <div style="width:70%;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden">
+            <i style="display:block;height:100%;width:0;background:#fff;transition:width 30s linear" id="vid-bar"></i></div>`;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const b = document.getElementById("vid-bar");
+          if (b) b.style.width = "100%";
+        }));
+      }
+      function lmsModal(modId) {
+        const me = mentor(state.me);
+        const m =
+          MODULES.find((x) => x.id === modId) ||
+          MODULES.find((x) => !me.done.includes(x.id)) ||
+          MODULES[0];
+        const has = me.done.includes(m.id);
+        const unlocks = SESSIONS.filter(
+          (s) =>
+            s.mentor === state.me &&
+            s.status === "Scheduled" &&
+            s.date >= TODAY &&
+            lesson(s.lesson).req.includes(m.id),
+        ).sort((a, b) => a.date - b.date);
+        openModal(`<div class="modal-h"><div class="tiny muted" style="margin-bottom:3px">Absorb LMS${modId ? "" : " · next up for you"}</div>
+      <h2>${esc(m.name)}</h2><div class="small muted">${m.core ? "Core" : "Lesson-specific"} module · ${m.mins} minutes</div></div>
+    <div class="modal-b">
+      <div class="prog ${has ? "ok" : ""}"><i style="width:${has ? 100 : 0}%"></i></div>
+      <p class="small">${has ? "Completed — your completion is on record. Reviewing it does not change your status." : unlocks.length ? `Completing this clears you for ${plural(unlocks.length, "upcoming session")}:` : "Not required for anything currently on your schedule, but part of the full program."}</p>
+      ${!has && unlocks.length ? `<div class="stack-xs">${unlocks.map((s) => `<div class="row small"><span class="grow">${esc(lesson(s.lesson).title)} · ${esc(school(s.school).name)}</span><span class="tiny muted">${fmt(s.date, "short")}</span></div>`).join("")}</div>` : ""}
+      <p class="tiny muted">In the live platform this opens the module in Absorb, and completion syncs back to MentorHub automatically.</p>
+    </div>
+    <div class="modal-f"><button class="btn" onclick="closeModal()">Close</button>
+      ${has ? "" : `<button class="btn pri" onclick="completeModule('${m.id}')">Complete module</button>`}</div>`);
+      }
+      function completeModule(id) {
+        const me = mentor(state.me);
+        if (!me.done.includes(id)) me.done.push(id);
+        closeModal();
+        render();
+        toast(`${modName(id)} complete — synced from Absorb LMS`);
+      }
+      function sendThreadReply(id) {
+        if (!need(["th-reply"])) return;
+        const t = state.threads.find((x) => x.id === id);
+        t.msgs.push({ from: "me", who: mentor(state.me).name, when: "Just now", body: val("th-reply") });
+        render();
+        toast("Reply sent to the program team");
+      }
+      function createThread() {
+        if (!need(["nt-subj", "nt-body"])) return;
+        const id = "t" + Date.now();
+        state.threads.unshift({
+          id,
+          subject: val("nt-subj"),
+          cat: val("nt-cat"),
+          unread: false,
+          msgs: [{ from: "me", who: mentor(state.me).name, when: "Just now", body: val("nt-body") }],
+        });
+        state.view.b8 = id;
+        closeModal();
+        go("b8");
+        toast("Message sent — typical reply within one business day");
+      }
+      function saveProfile() {
+        if (!need(["pf-name", "pf-phone", "pf-email", "pf-base"])) return;
+        const me = mentor(state.me);
+        me.name = val("pf-name");
+        me.phone = val("pf-phone");
+        me.email = val("pf-email");
+        me.base = val("pf-base");
+        state.emerg = val("pf-emerg");
+        render();
+        toast("Profile updated");
+      }
+      function setPhoto(input) {
+        const f = input.files && input.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          state.photo = r.result;
+          const step = state.onboard.find((x) => x.id === "o7");
+          if (step) step.state = "Complete";
+          input.value = "";
+          render();
+          toast("Profile photo updated");
+        };
+        r.readAsDataURL(f);
+      }
+      function saveAvailability() {
+        const step = state.onboard.find((x) => x.id === "o6");
+        if (step) step.state = "Complete";
+        toast("Availability saved");
+        go("b1");
+      }
     </script>
 
     <script>
@@ -6083,8 +6901,8 @@
             sub: "Program reporting for internal review, board updates and grant submissions",
             tools: `<select class="inp" style="width:auto" onchange="state.region=this.value;render()">
         ${["All", ...REGIONS].map((r) => `<option ${state.region === r ? "selected" : ""}>${r}</option>`).join("")}</select>
-      <button class="btn" onclick="toast('Report exported to CSV')">${ic("down")} CSV</button>
-      <button class="btn" onclick="toast('Report exported to PDF')">${ic("down")} PDF</button>
+      <button class="btn" onclick="exportViewTable('mentorhub-report.csv')">${ic("down")} CSV</button>
+      <button class="btn" onclick="exportPDF()">${ic("down")} PDF</button>
       <button class="btn pri" onclick="toast('Report configuration saved')">Save this view</button>`,
           }) +
           `
@@ -6186,14 +7004,14 @@
               <div class="av">${initials(mentor(r.mentor).name)}</div>
               <div style="padding:11px 13px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);font-size:13.5px">${esc(r.body)}</div>
             </div>
-            <textarea class="inp" placeholder="Reply to ${esc(mentor(r.mentor).name.split(" ")[0])}…"></textarea>
+            <textarea class="inp" id="req-reply" placeholder="Reply to ${esc(mentor(r.mentor).name.split(" ")[0])}…"></textarea>
             <div class="row" style="justify-content:space-between">
               <div class="row">
-                <select class="inp" style="width:auto"><option ${r.status === "New" ? "selected" : ""}>New</option><option ${r.status === "In progress" ? "selected" : ""}>In progress</option><option ${r.status === "Waiting on mentor" ? "selected" : ""}>Waiting on mentor</option><option ${r.status === "Resolved" ? "selected" : ""}>Resolved</option></select>
+                <select class="inp" style="width:auto" onchange="setReqStatus('${r.id}',this.value)"><option ${r.status === "New" ? "selected" : ""}>New</option><option ${r.status === "In progress" ? "selected" : ""}>In progress</option><option ${r.status === "Waiting on mentor" ? "selected" : ""}>Waiting on mentor</option><option ${r.status === "Resolved" ? "selected" : ""}>Resolved</option></select>
                 <select class="inp" style="width:auto"><option>Dana Ruiz</option><option>Ruth Delacroix</option><option>Unassigned</option></select>
               </div>
               <div class="row">
-                <button class="btn" onclick="toast('Request closed')">Close</button>
+                ${r.status !== "Resolved" ? `<button class="btn" onclick="setReqStatus('${r.id}','Resolved')">Close</button>` : ""}
                 <button class="btn pri" onclick="resolveReq('${r.id}')">Send reply</button>
               </div>
             </div>
@@ -6212,9 +7030,15 @@
     </div>`
         );
       };
+      function setReqStatus(id, status) {
+        REQUESTS.find((x) => x.id === id).status = status;
+        toast(status === "Resolved" ? "Request closed and marked resolved" : `Status set to ${status}`);
+        render();
+      }
       function resolveReq(id) {
+        if (!need(["req-reply"])) return;
         const r = REQUESTS.find((x) => x.id === id);
-        r.status = "In progress";
+        if (r.status !== "Resolved") r.status = "In progress";
         toast(`Reply sent to ${mentor(r.mentor).name}`);
         render();
       }
@@ -6231,33 +7055,7 @@
           ["data", "Data & retention"],
           ["audit", "Audit log"],
         ];
-        const RULES = [
-          ["Session assigned", "Mentor", "Immediately"],
-          ["Session reminder", "Mentor", "48 hours and 2 hours before"],
-          [
-            "Training incomplete for an upcoming session",
-            "Mentor",
-            "5 days before, then daily",
-          ],
-          [
-            "Session delivered, report not submitted",
-            "Mentor",
-            "2h, then 24h, then 48h",
-          ],
-          ["Report still missing", "Regional manager", "72 hours"],
-          [
-            "Session unassigned with date approaching",
-            "Regional manager",
-            "7 days before",
-          ],
-          ["Request submitted", "Regional manager", "Immediately"],
-          [
-            "Background check expiring",
-            "Mentor and manager",
-            "60 and 30 days before",
-          ],
-          ["Policy version updated", "All mentors", "On publish"],
-        ];
+        const RULES = NOTIFY_RULES;
 
         return (
           head({
@@ -6270,7 +7068,7 @@
       tab === "users"
         ? `
       <div class="card">
-        <div class="card-h"><h3 class="grow">Staff accounts</h3><button class="btn sm pri" onclick="toast('Invite form opened')">${ic("plus")} Add staff</button></div>
+        <div class="card-h"><h3 class="grow">Staff accounts</h3><button class="btn sm pri" onclick="staffModal()">${ic("plus")} Add staff</button></div>
         <div class="tw"><table class="t"><thead><tr><th>Name</th><th>Role</th><th>Region scope</th><th>Email</th><th></th></tr></thead>
           <tbody>${STAFF.map(
             (
@@ -6278,7 +7076,7 @@
             ) => `<tr><td class="t1">${esc(s.name)}</td><td>${esc(s.role)}</td>
             <td>${s.region === "All" ? '<span class="chip info">All regions</span>' : `<span class="chip mute">${esc(s.region)}</span>`}</td>
             <td class="t2">${esc(s.email)}</td>
-            <td style="text-align:right"><button class="btn sm" onclick="toast('Edit form opened')">Edit</button></td></tr>`,
+            <td style="text-align:right"><button class="btn sm" onclick="staffModal('${s.id}')">Edit</button></td></tr>`,
           ).join("")}</tbody></table></div>
         <div class="card-b" style="border-top:1px solid var(--border-soft)">
           <p class="tiny muted">Regional managers and national administrators share one set of screens with a different data scope. Treating them as one role with a scope flag rather than two roles halves the permission surface.</p></div>
@@ -6289,14 +7087,10 @@
         <div class="card-h"><h3 class="grow">Notification rules</h3><span class="small muted">Timing is configurable so a cadence change is not a developer ticket</span></div>
         <div class="tw"><table class="t"><thead><tr><th>Trigger</th><th>Recipient</th><th>Timing</th><th>Channels</th><th></th></tr></thead>
           <tbody>${RULES.map(
-            ([
-              t,
-              who,
-              when,
-            ]) => `<tr><td class="t1">${esc(t)}</td><td class="t2">${esc(who)}</td>
-            <td class="n">${esc(when)}</td>
-            <td><span class="chip mute">Email</span> <span class="chip mute">SMS</span></td>
-            <td style="text-align:right"><button class="btn sm" onclick="toast('Rule editor opened')">Edit</button></td></tr>`,
+            (r, i) => `<tr><td class="t1">${esc(r.t)}</td><td class="t2">${esc(r.who)}</td>
+            <td class="n">${esc(r.when)}</td>
+            <td>${r.email ? '<span class="chip mute">Email</span> ' : ""}${r.sms ? '<span class="chip mute">SMS</span>' : ""}${!r.email && !r.sms ? '<span class="chip warn">Off</span>' : ""}</td>
+            <td style="text-align:right"><button class="btn sm" onclick="ruleModal(${i})">Edit</button></td></tr>`,
           ).join("")}</tbody></table></div>
         <div class="card-b" style="border-top:1px solid var(--border-soft)">
           <p class="tiny muted">The escalation ladder matters more than notification volume: remind the mentor repeatedly, then involve their manager. Web push is deliberately excluded — it is unreliable on iOS unless the mentor installs the app to their home screen, and most will not.</p></div>
@@ -6354,7 +7148,7 @@
             <div class="spread"><h3>${n}</h3><span class="chip ${tone}">${st}</span></div>
             <div class="small muted" style="margin-top:3px">${d}</div>
             <div class="tiny muted" style="margin-top:8px">${note}</div>
-            <button class="btn wide" style="margin-top:11px" onclick="toast('Integration settings opened')">Configure</button>
+            <button class="btn wide" style="margin-top:11px" onclick="integrationModal('${n}','${st}','${note}')">Configure</button>
           </div></div>`,
           )
           .join("")}
@@ -6373,8 +7167,8 @@
             <div class="field"><label>Who can view session photos</label>
               <select class="inp"><option selected>Assigned mentor and staff scoped to that region</option><option>Assigned mentor and all staff</option></select>
               <span class="hint">Access is scoped by assignment, never by seniority alone. Every view is logged.</span></div>
-            <div class="row"><button class="btn" onclick="toast('Export prepared')">${ic("down")} Export data for a school</button>
-              <button class="btn danger" onclick="toast('Deletion request queued for review')">Delete a student's data</button></div>
+            <div class="row"><button class="btn" onclick="schoolExportModal()">${ic("down")} Export data for a school</button>
+              <button class="btn danger" onclick="deleteStudentModal()">Delete a student's data</button></div>
           </div>
         </div>
         <div class="card"><div class="card-b">
@@ -6385,15 +7179,15 @@
               : tab === "policies"
                 ? `
       <div class="card">
-        <div class="card-h"><h3 class="grow">Policy documents</h3><button class="btn sm pri" onclick="toast('Upload dialog opened')">${ic("plus")} Publish a version</button></div>
+        <div class="card-h"><h3 class="grow">Policy documents</h3><button class="btn sm pri" onclick="publishPolicyModal()">${ic("plus")} Publish a version</button></div>
         <div class="tw"><table class="t"><thead><tr><th>Policy</th><th>Current version</th><th>Published</th><th>Acknowledged</th><th></th></tr></thead>
           <tbody>${POLICIES.map(
             (
               p,
             ) => `<tr><td class="t1">${esc(p.name)}</td><td class="n">${esc(p.v)}</td>
             <td class="n">${esc(p.signed)}</td>
-            <td class="n">${p.current ? MENTORS.length + " of " + MENTORS.length : MENTORS.length - 1 + " of " + MENTORS.length}</td>
-            <td style="text-align:right"><button class="btn sm" onclick="toast('Version history opened')">History</button></td></tr>`,
+            <td class="n">${p.acked != null ? p.acked + " of " + MENTORS.length : p.current ? MENTORS.length + " of " + MENTORS.length : MENTORS.length - 1 + " of " + MENTORS.length}</td>
+            <td style="text-align:right"><button class="btn sm" onclick="policyHistoryModal('${p.id}')">History</button></td></tr>`,
           ).join("")}</tbody></table></div>
         <div class="card-b" style="border-top:1px solid var(--border-soft)">
           <p class="tiny muted">Publishing a new version triggers re-acknowledgment for every mentor. Each acknowledgment is stored against the exact text the mentor saw.</p></div>
