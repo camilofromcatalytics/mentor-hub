@@ -2,47 +2,70 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Clickable prototype of a mentor program operating platform — mentor and program-staff experiences."
+      content="Clickable prototype of the HealthCorps Mentor Hub — the near-peer mentor and program-staff experiences."
     />
     <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:title" content="MentorHub — prototype" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="HealthCorps Mentor Hub — prototype" />
     <meta
       property="og:description"
-      content="A design preview of the mentor program platform. Desktop only; data you enter is not saved."
+      content="A design preview of the HealthCorps mentor platform. Data you enter is not saved."
     />
+    <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     />
-    <title>MentorHub — prototype</title>
+    <title>HealthCorps Mentor Hub — prototype</title>
   </head>
   <body>
     <style>
       /* ============================================================
-   MentorHub — light-only interface, Apple-informed.
+   HealthCorps Mentor Hub — light-only interface.
 
-   Type    : SF Pro via the system stack (real SF on Apple hardware,
-             Segoe UI Variable on Windows), tabular figures for data.
-   Color   : Apple system palette. systemBlue for the mentor workspace,
-             systemIndigo for program operations. Accessible semantic
-             variants for anything that carries text.
-   Depth   : materials and hairlines, not shadows. Chrome is translucent
-             and blurs the content moving beneath it.
+   Brand   : taken from healthcorps.org (observed, not client-confirmed).
+             Magenta #EA27C2 (hero banners), blue #3078DD (buttons and
+             links), green #05E23E (section headings), text #333 on white.
+             The gradient wordmark supplies the signature: magenta, blue,
+             cyan, green.
+   Type    : Montserrat for all UI (the site's body face).
+             Barlow Semi Condensed for page titles and big numbers —
+             a Google Fonts stand-in for the site's custom condensed
+             display face, which is not publicly licensed.
+   Color   : magenta for the mentor workspace, HealthCorps blue for
+             program operations. Fills are darkened slightly from the
+             site values so white labels pass WCAG AA.
+   Depth   : hairlines and soft lift. Chrome is translucent.
    Motion  : springs, not easings. Interruptible, physical, restrained.
-   No dark mode — this design commits to one light world.
    ============================================================ */
 
       :root {
-        /* --- accent: mentor workspace (systemBlue) --- */
-        --accent: #0071e3;
-        --accent-press: #0058b0;
-        --accent-text: #0040dd; /* accessible blue for text on white */
-        --accent-fill: rgba(0, 113, 227, 0.1);
-        --accent-fill-2: rgba(0, 113, 227, 0.055);
-        --accent-line: rgba(0, 113, 227, 0.24);
+        /* --- HealthCorps brand (observed on healthcorps.org) --- */
+        --hc-magenta: #ea27c2;
+        --hc-blue: #3078dd;
+        --hc-cyan: #13c6d9;
+        --hc-green: #05e23e;
+        --hc-ink: #333333;
+        --hc-grad: linear-gradient(
+          90deg,
+          #ea27c2 0%,
+          #3078dd 42%,
+          #13c6d9 70%,
+          #05e23e 100%
+        );
+
+        /* --- accent: mentor workspace (HealthCorps magenta) --- */
+        --accent: #d61aae; /* #EA27C2 deepened to 4.5:1 with white text */
+        --accent-press: #b8128f;
+        --accent-text: #ad0f87; /* accessible magenta for text on white */
+        --accent-fill: rgba(234, 39, 194, 0.1);
+        --accent-fill-2: rgba(234, 39, 194, 0.05);
+        --accent-line: rgba(214, 26, 174, 0.28);
 
         /* --- semantic (accessible variants for text, vivid for fills) --- */
         --green: #248a3d;
@@ -55,24 +78,24 @@
         --red-fill: rgba(255, 59, 48, 0.11);
         --red-line: rgba(215, 0, 21, 0.22);
 
-        /* --- Apple system grays & backgrounds --- */
-        --bg: #f2f2f7; /* systemGroupedBackground */
+        /* --- neutrals: the site's true greys (#333 ink, #FAFAFA panels) --- */
+        --bg: #f4f4f4;
         --surface: #ffffff;
-        --surface-2: #f7f7fa;
-        --fill-quat: rgba(116, 116, 128, 0.06);
-        --fill-tert: rgba(116, 116, 128, 0.1);
-        --fill-sec: rgba(116, 116, 128, 0.14);
+        --surface-2: #fafafa;
+        --fill-quat: rgba(0, 0, 0, 0.035);
+        --fill-tert: rgba(0, 0, 0, 0.06);
+        --fill-sec: rgba(0, 0, 0, 0.085);
 
-        --label: rgba(0, 0, 0, 0.88);
-        --label-2: rgba(60, 60, 67, 0.62);
-        --label-3: rgba(60, 60, 67, 0.42);
-        --label-4: rgba(60, 60, 67, 0.28);
-        --sep: rgba(60, 60, 67, 0.16); /* hairline separator */
-        --sep-opaque: #d8d8dd;
+        --label: #2b2b2b;
+        --label-2: rgba(0, 0, 0, 0.6);
+        --label-3: rgba(0, 0, 0, 0.45);
+        --label-4: rgba(0, 0, 0, 0.27);
+        --sep: rgba(0, 0, 0, 0.11); /* hairline separator */
+        --sep-opaque: #dddddd;
 
         /* chrome material */
-        --chrome: rgba(246, 246, 249, 0.88);
-        --chrome-solid: #f6f6f9;
+        --chrome: rgba(244, 244, 244, 0.86);
+        --chrome-solid: #f4f4f4;
 
         /* elevation — Apple keeps this almost invisible */
         --lift-1:
@@ -84,16 +107,18 @@
           0 12px 44px rgba(0, 0, 0, 0.17), 0 2px 8px rgba(0, 0, 0, 0.08),
           0 0 0 0.5px rgba(0, 0, 0, 0.06);
 
-        /* continuous-ish radii */
+        /* radii — the site's buttons and search field use 10px */
         --r-xs: 6px;
         --r-sm: 8px;
-        --r: 11px;
-        --r-lg: 15px;
-        --r-xl: 20px;
+        --r: 10px;
+        --r-lg: 14px;
+        --r-xl: 18px;
 
         --font:
-          -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-          "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue",
+          "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          system-ui, "Helvetica Neue", sans-serif;
+        --font-display:
+          "Barlow Semi Condensed", "Arial Narrow", "Montserrat", system-ui,
           sans-serif;
 
         /* springs, expressed as linear() timing functions */
@@ -173,12 +198,12 @@
       }
 
       :root[data-role="staff"] {
-        --accent: #5856d6; /* systemIndigo */
-        --accent-press: #4341ad;
-        --accent-text: #4642c4;
-        --accent-fill: rgba(88, 86, 214, 0.1);
-        --accent-fill-2: rgba(88, 86, 214, 0.055);
-        --accent-line: rgba(88, 86, 214, 0.24);
+        --accent: #2a6fd6; /* HealthCorps blue #3078DD, deepened for AA */
+        --accent-press: #1f5bb8;
+        --accent-text: #1f5fc4;
+        --accent-fill: rgba(48, 120, 221, 0.1);
+        --accent-fill-2: rgba(48, 120, 221, 0.05);
+        --accent-line: rgba(42, 111, 214, 0.28);
       }
 
       * {
@@ -193,15 +218,16 @@
         background: var(--bg);
         color: var(--label);
         font-family: var(--font);
-        font-size: 0.875rem;
-        line-height: 1.47;
-        letter-spacing: -0.006em;
+        font-size: 0.84375rem;
+        line-height: 1.5;
+        letter-spacing: -0.002em;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
         font-variant-numeric: proportional-nums;
       }
 
-      /* Apple tightens tracking as type gets larger */
+      /* Titles use the condensed display face, like the site's headlines;
+   everything else is Montserrat. Tracking tightens as type grows. */
       h1,
       h2,
       h3,
@@ -212,23 +238,27 @@
         font-weight: 600;
       }
       h1 {
-        font-size: 1.6875rem;
-        letter-spacing: -0.024em;
-        line-height: 1.16;
+        font-family: var(--font-display);
+        font-size: 2.125rem;
+        letter-spacing: -0.005em;
+        line-height: 1.02;
         font-weight: 700;
       }
       h2 {
-        font-size: 1.25rem;
-        letter-spacing: -0.019em;
-        line-height: 1.22;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        letter-spacing: 0;
+        line-height: 1.1;
+        font-weight: 700;
       }
       h3 {
-        font-size: 0.9375rem;
-        letter-spacing: -0.012em;
+        font-size: 0.875rem;
+        letter-spacing: -0.008em;
+        font-weight: 650;
       }
       h4 {
         font-size: 0.8125rem;
-        letter-spacing: -0.008em;
+        letter-spacing: -0.004em;
       }
       p {
         margin: 0;
@@ -337,43 +367,47 @@
       #rail {
         width: 252px;
         flex: none;
-        background: linear-gradient(180deg, #ebebf0 0%, #e8e8ee 100%);
+        position: relative;
+        background: #fafafa;
         border-right: 0.5px solid var(--sep);
         display: flex;
         flex-direction: column;
       }
+      /* the wordmark's gradient, as a 3px band across the top of the rail */
+      #rail::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 3px;
+        background: var(--hc-grad);
+      }
       .rail-brand {
         display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 15px 16px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 20px 18px 12px;
       }
       .rail-logo {
-        width: 25px;
-        height: 25px;
-        border-radius: 7px;
-        flex: none;
-        background: var(--accent);
-        color: #fff;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 13px;
-        letter-spacing: -0.02em;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
-        transition: background var(--dur-s) var(--ease);
+        display: block;
+        width: 150px;
+        height: auto;
       }
       .rail-name {
+        font-family: var(--font-display);
         font-weight: 700;
-        font-size: 16px;
-        letter-spacing: -0.022em;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--label-2);
+        padding-left: 2px;
       }
 
       .rail-scope {
         margin: 0 12px 8px;
         padding: 8px 11px;
-        background: rgba(255, 255, 255, 0.66);
-        border: 0.5px solid rgba(0, 0, 0, 0.05);
+        background: #fff;
+        border: 0.5px solid rgba(0, 0, 0, 0.08);
         border-radius: var(--r-sm);
         font-size: 11.5px;
         color: var(--label-2);
@@ -544,6 +578,17 @@
         font-weight: 500;
         letter-spacing: -0.006em;
         transition: color 0.2s var(--ease);
+      }
+      .seg button {
+        white-space: nowrap;
+      }
+      .seg.scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .seg.scroll::-webkit-scrollbar {
+        display: none;
       }
       .seg button.on {
         color: var(--label);
@@ -730,6 +775,12 @@
         display: grid;
         gap: 12px;
         align-items: start;
+      }
+      .stack > *,
+      .stack-s > *,
+      .stack-xs > *,
+      .cols > * {
+        min-width: 0;
       }
       .stack-xs {
         display: grid;
@@ -954,6 +1005,7 @@
       }
       table.t td.n {
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
       table.t td .t1 {
         font-weight: 550;
@@ -1003,10 +1055,11 @@
         height: 13px;
       }
       .kpi .v {
-        font-size: 30px;
-        font-weight: 620;
-        letter-spacing: -0.032em;
-        line-height: 1.05;
+        font-family: var(--font-display);
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
       }
       .kpi .d {
@@ -1086,8 +1139,8 @@
         font-variant-numeric: tabular-nums;
       }
       .hero h2 {
-        font-size: 24px;
-        letter-spacing: -0.024em;
+        font-size: 30px;
+        letter-spacing: 0;
       }
       .hero .loc {
         color: var(--label-2);
@@ -1818,7 +1871,7 @@
         #protobar,
         #toasts,
         #scrim,
-        #toosmall,
+        #mtop,
         .phead-tools {
           display: none !important;
         }
@@ -1997,34 +2050,817 @@
         }
       }
 
-      /* ---------- small viewport ---------- */
-      #toosmall {
+      /* ============================================================
+   Added Dec 2026: HealthCorps brand moments, community feed,
+   media library, expected-vs-received ledger.
+   ============================================================ */
+
+      /* buttons follow the site's 10px corners rather than pills */
+      .btn {
+        border-radius: var(--r);
+      }
+      .btn.sm {
+        border-radius: var(--r-sm);
+      }
+      table.t {
+        font-size: 13px;
+      }
+      .rail-scope {
+        border-radius: var(--r);
+      }
+
+      /* the "Prototype" bar names who it's for */
+      #protobar .who {
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 600;
+      }
+      #protobar .bar-grad {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        background: var(--hc-grad);
+        flex: none;
+      }
+
+      /* brand ribbon — the site's translucent magenta headline banner,
+         used once per mentor page at most */
+      .ribbon {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--r-lg);
+        padding: 16px 20px;
+        color: #fff;
+        background:
+          linear-gradient(100deg, rgba(214, 26, 174, 0.96), rgba(214, 26, 174, 0.86) 55%, rgba(42, 111, 214, 0.9));
+        box-shadow: var(--lift-1);
+      }
+      :root[data-role="staff"] .ribbon {
+        background: linear-gradient(100deg, rgba(42, 111, 214, 0.97), rgba(19, 160, 190, 0.92));
+      }
+      .ribbon .rb-k {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .ribbon .rb-t {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 26px;
+        line-height: 1.05;
+        margin-top: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      .ribbon .rb-s {
+        font-size: 12.5px;
+        opacity: 0.92;
+        margin-top: 5px;
+      }
+      .ribbon .btn {
+        background: #fff;
+        color: var(--accent-text);
+        border-color: transparent;
+        font-weight: 600;
+      }
+      .ribbon .btn:hover {
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      /* big brand numbers */
+      .bignum {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 34px;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .bignum.ok {
+        color: var(--green);
+      }
+      .bignum.crit {
+        color: var(--red);
+      }
+      .bignum.acc {
+        color: var(--accent-text);
+      }
+
+      /* ---------- photo tiles (stand-ins for real uploads) ---------- */
+      .ph {
+        position: relative;
+        border-radius: var(--r);
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        min-height: 120px;
+        padding: 10px 12px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: -0.002em;
+        cursor: pointer;
+        border: 0;
+        text-align: left;
+        font-family: inherit;
+        transition: transform 0.3s var(--spring), filter 0.16s var(--ease);
+      }
+      .ph:active {
+        transform: scale(0.985);
+      }
+      .ph:hover {
+        filter: brightness(1.04);
+      }
+      .ph svg.ph-ic {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 34px;
+        height: 34px;
+        transform: translate(-50%, -62%);
+        opacity: 0.55;
+      }
+      .ph span {
+        position: relative;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+      .ph.t-m {
+        background: linear-gradient(140deg, #f05fd2, #c0169c);
+      }
+      .ph.t-b {
+        background: linear-gradient(140deg, #5d9cf0, #2a62c4);
+      }
+      .ph.t-g {
+        background: linear-gradient(140deg, #37d96a, #0f9c48);
+      }
+      .ph.t-c {
+        background: linear-gradient(140deg, #3fd6e6, #1590b8);
+      }
+      .phgrid {
+        display: grid;
+        gap: 6px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .phgrid.n1 {
+        grid-template-columns: 1fr;
+      }
+      .phgrid.n1 .ph {
+        min-height: 230px;
+      }
+      .phgrid.n2 .ph {
+        min-height: 170px;
+      }
+      .phgrid.n3 .ph:first-child {
+        grid-row: span 2;
+        min-height: 246px;
+      }
+
+      /* ---------- community feed ---------- */
+      .post {
+        overflow: visible;
+      }
+      .post-h {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px 17px 0;
+      }
+      .post-who {
+        font-weight: 650;
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .post-b {
+        padding: 10px 17px 12px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+      .post .phgrid {
+        padding: 0 17px 12px;
+      }
+      .post-actions {
+        display: flex;
+        gap: 4px;
+        padding: 6px 11px;
+        border-top: 0.5px solid var(--sep);
+      }
+      .pa {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 0;
+        background: none;
+        border-radius: var(--r-sm);
+        color: var(--label-2);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.13s var(--ease), transform 0.3s var(--spring),
+          color 0.13s var(--ease);
+      }
+      .pa:hover {
+        background: var(--fill-quat);
+        color: var(--label);
+      }
+      .pa:active {
+        transform: scale(0.94);
+      }
+      .pa svg {
+        width: 16px;
+        height: 16px;
+      }
+      .pa.on {
+        color: var(--accent-text);
+      }
+      .pa.on svg {
+        fill: currentColor;
+      }
+      .pa.danger:hover {
+        color: var(--red);
+        background: var(--red-fill);
+      }
+      .cmts {
+        border-top: 0.5px solid var(--sep);
+        background: var(--surface-2);
+        padding: 10px 17px 12px;
+        border-radius: 0 0 var(--r-lg) var(--r-lg);
+      }
+      .cmt {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        padding: 5px 0;
+      }
+      .cmt .av {
+        width: 24px;
+        height: 24px;
+        font-size: 9.5px;
+      }
+      .cmt .bub {
+        background: #fff;
+        border: 0.5px solid var(--sep);
+        border-radius: 10px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .cmt .bub b {
+        font-weight: 650;
+        margin-right: 4px;
+      }
+      .av.hq {
+        background: #fff;
+        border: 0.5px solid var(--sep);
+        overflow: hidden;
+        padding: 3px;
+      }
+      .av.hq img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .av.far {
+        background: rgba(48, 120, 221, 0.12);
+        color: #1f5fc4;
+      }
+      .post.hidden-post {
+        opacity: 0.55;
+      }
+      .composer textarea.inp {
+        min-height: 62px;
+        resize: vertical;
+      }
+      .composer .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .composer .tools select.inp {
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 170px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        font-size: 12.5px;
+      }
+      .field-err {
+        color: var(--red);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .field-err:empty {
         display: none;
       }
-      @media (max-width: 1023px) {
-        #protobar,
-        #shell {
-          display: none;
+      .pill-k {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 100px;
+      }
+      .pill-k i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+      .pk-m {
+        background: rgba(234, 39, 194, 0.1);
+        color: #ad0f87;
+      }
+      .pk-m i {
+        background: #ea27c2;
+      }
+      .pk-g {
+        background: rgba(5, 226, 62, 0.13);
+        color: #127a36;
+      }
+      .pk-g i {
+        background: #05c238;
+      }
+      .pk-b {
+        background: rgba(48, 120, 221, 0.11);
+        color: #1f5fc4;
+      }
+      .pk-b i {
+        background: #3078dd;
+      }
+
+      .corps-nums {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        text-align: left;
+      }
+      .corps-nums .bignum {
+        font-size: 30px;
+      }
+      .grad-text {
+        background: var(--hc-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* ---------- media library ---------- */
+      .mgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(214px, 1fr));
+        gap: 14px;
+      }
+      .mcard {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        background: var(--surface);
+        border-radius: var(--r-lg);
+        box-shadow: var(--lift-1);
+        overflow: hidden;
+        cursor: pointer;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        transition: box-shadow 0.2s var(--ease), transform 0.35s var(--spring);
+      }
+      .mcard:hover {
+        box-shadow: var(--lift-2);
+      }
+      .mcard:active {
+        transform: scale(0.985);
+      }
+      .mcard .ph {
+        border-radius: 0;
+        min-height: 138px;
+        pointer-events: none;
+      }
+      .mcard .mb {
+        padding: 10px 12px 12px;
+      }
+      .mcard .mt {
+        font-weight: 650;
+        font-size: 13px;
+      }
+
+      /* ---------- expected vs received ---------- */
+      .ledger-sum {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 0.5px solid var(--sep);
+      }
+      .bignum.warn {
+        color: var(--orange);
+      }
+      .ledger-weeks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+      .ledger-weeks > div + div {
+        border-left: 0.5px solid var(--sep);
+        padding-left: 28px;
+      }
+      .lstack i.a {
+        background: #f0a020;
+      }
+      .ledger-days {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        align-items: end;
+      }
+      .lday {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .lstack {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2px;
+        min-height: 4px;
+      }
+      .lstack i {
+        display: block;
+        border-radius: 4px;
+      }
+      .lstack i.r {
+        background: #23a64a;
+      }
+      .lstack i.x {
+        background: var(--red);
+      }
+      .lstack i.u {
+        background: var(--fill-sec);
+      }
+      .lday .lbl {
+        font-size: 11.5px;
+        color: var(--label-2);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .lday .lbl b {
+        color: var(--label);
+        font-weight: 650;
+      }
+      .lday.today .lbl b {
+        color: var(--accent-text);
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: var(--label-2);
+      }
+      .legend i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        margin-right: 5px;
+        vertical-align: -1px;
+      }
+
+      .copybox {
+        background: var(--surface-2);
+        border: 0.5px solid var(--sep);
+        border-radius: var(--r);
+        padding: 13px 15px;
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+      .phase-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        padding: 2px 8px;
+        border-radius: 100px;
+        border: 1px dashed var(--sep-opaque);
+        color: var(--label-2);
+        white-space: nowrap;
+      }
+      .sec-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 0;
+        border-bottom: 0.5px solid var(--sep);
+        font-size: 13px;
+      }
+      .sec-row:last-child {
+        border-bottom: 0;
+      }
+      .sec-row > svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        margin-top: 2px;
+        color: var(--green);
+      }
+      /* ---------- smaller viewports ----------
+   Mentors work from their phones, so the mentor workspace runs in a
+   mobile browser with nothing to install. Under 760px the sidebar
+   becomes a drawer behind a top bar and layouts collapse to one
+   column. Staff screens work too, but are designed for a laptop. */
+      #mtop,
+      #navscrim {
+        display: none;
+      }
+      @media (max-width: 1100px) {
+        #rail {
+          width: 220px;
         }
-        #toosmall {
-          display: grid;
-          place-items: center;
-          min-height: 100vh;
-          padding: 36px 26px;
-          text-align: center;
+        .cols-65,
+        .cols-60 {
+          grid-template-columns: minmax(0, 1fr);
         }
-        #toosmall .in {
-          max-width: 400px;
-          display: grid;
-          gap: 12px;
-          justify-items: center;
+        .cols-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ledger-sum {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .ledger-weeks {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ledger-weeks > div + div {
+          border-left: 0;
+          padding-left: 0;
         }
       }
+      @media (max-width: 760px) {
+        #protobar .long,
+        #protobar .who {
+          display: none;
+        }
+        #shell {
+          flex-direction: column;
+        }
+        #mtop {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex: none;
+          height: 54px;
+          padding: 3px 10px 0 6px;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: saturate(180%) blur(20px);
+          -webkit-backdrop-filter: saturate(180%) blur(20px);
+          border-bottom: 0.5px solid var(--sep);
+          position: relative;
+          z-index: 30;
+        }
+        #mtop::before {
+          content: "";
+          position: absolute;
+          inset: 0 0 auto 0;
+          height: 3px;
+          background: var(--hc-grad);
+        }
+        #mtop img {
+          height: 22px;
+          width: auto;
+        }
+        #mtop .mt-btn {
+          width: 40px;
+          height: 40px;
+          display: grid;
+          place-items: center;
+          border: 0;
+          background: none;
+          border-radius: 10px;
+          color: var(--label);
+          cursor: pointer;
+          position: relative;
+          transition:
+            background 0.13s var(--ease),
+            transform 0.3s var(--spring);
+        }
+        #mtop .mt-btn:active {
+          transform: scale(0.92);
+          background: var(--fill-tert);
+        }
+        #mtop .mt-btn svg {
+          width: 22px;
+          height: 22px;
+        }
+        #mtop .mt-dot {
+          position: absolute;
+          top: 7px;
+          right: 6px;
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          background: #ff3b30;
+          box-shadow: 0 0 0 2px #fff;
+        }
+        #rail {
+          position: fixed;
+          z-index: 250;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: min(300px, 84vw);
+          transform: translateX(-104%);
+          visibility: hidden;
+          transition:
+            transform var(--dur) var(--ease),
+            visibility 0s linear var(--dur);
+        }
+        body.navopen #rail {
+          transform: none;
+          visibility: visible;
+          box-shadow: var(--lift-3);
+          transition: transform var(--dur) var(--ease);
+        }
+        #navscrim {
+          position: fixed;
+          inset: 0;
+          z-index: 240;
+          background: rgba(0, 0, 0, 0.28);
+          opacity: 0;
+          pointer-events: none;
+          display: block;
+          transition: opacity var(--dur-s) var(--ease);
+        }
+        body.navopen #navscrim {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .nav-item {
+          padding: 10px 12px;
+          font-size: 15px;
+        }
+        .page {
+          padding: 0 14px 72px;
+        }
+        h1 {
+          font-size: 1.875rem;
+        }
+        .phead {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+        .phead::after {
+          left: -14px;
+          right: -14px;
+        }
+        .phead-tools {
+          width: 100%;
+          flex-wrap: wrap;
+        }
+        .cols,
+        .cols-2,
+        .cols-3 {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .cols-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .hero-b {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 18px;
+          gap: 14px;
+        }
+        .hero-side {
+          border-left: 0 !important;
+          padding-left: 0 !important;
+        }
+        .hero-foot {
+          flex-wrap: wrap;
+        }
+        .hero-foot .btn {
+          width: 100%;
+        }
+        .hero h2 {
+          font-size: 26px;
+        }
+        .alert {
+          flex-wrap: wrap;
+        }
+        .ledger-sum {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .ledger-days {
+          gap: 6px;
+        }
+        .composer .tools {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .composer .tools select.inp {
+          max-width: none;
+          width: 100%;
+        }
+        .composer .tools .grow {
+          display: none;
+        }
+        .composer .tools .btn.pri {
+          grid-column: 1 / -1;
+        }
+        .composer .row-t > .av {
+          display: none;
+        }
+        .post-h {
+          flex-wrap: wrap;
+        }
+        .phgrid.n1 .ph {
+          min-height: 190px;
+        }
+        .mgrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        #scrim {
+          align-items: flex-end;
+          padding: 0;
+        }
+        .modal {
+          max-width: none;
+          border-radius: var(--r-xl) var(--r-xl) 0 0;
+          max-height: 92dvh;
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        #toasts {
+          left: 12px;
+          right: 12px;
+          bottom: 14px;
+          justify-items: stretch;
+        }
+        /* mentor tables read as list rows on a phone */
+        :root[data-role="mentor"] table.t thead {
+          display: none;
+        }
+        :root[data-role="mentor"] table.t,
+        :root[data-role="mentor"] table.t tbody {
+          display: block;
+          width: 100%;
+        }
+        :root[data-role="mentor"] table.t tr {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 3px 10px;
+          padding: 12px 40px 12px 16px;
+          border-bottom: 0.5px solid var(--sep);
+          position: relative;
+        }
+        :root[data-role="mentor"] table.t tbody tr:last-child {
+          border-bottom: 0;
+        }
+        :root[data-role="mentor"] table.t td {
+          display: block;
+          padding: 0;
+          border: 0;
+          white-space: normal;
+        }
+        :root[data-role="mentor"] table.t td:first-child {
+          flex-basis: 100%;
+          font-size: 12px;
+          color: var(--label-2);
+        }
+        :root[data-role="mentor"] table.t td:first-child br {
+          display: none;
+        }
+        :root[data-role="mentor"] table.t td:has(> .chev),
+        :root[data-role="mentor"] table.t td:last-child:has(svg.chev) {
+          position: absolute;
+          right: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+        :root[data-role="mentor"] .tw {
+          overflow: visible;
+        }
+      }
+
     </style>
 
     <div id="protobar">
+      <span class="bar-grad" aria-hidden="true"></span>
       <b>Prototype</b>
-      <span>Design preview — data you enter won't be saved.</span>
+      <span class="who">HealthCorps Mentor Hub</span>
+      <span class="long">· Phase 1: HealthCorps staff and mentors · data you enter isn't saved</span>
       <span class="sp"></span>
       <button type="button" onclick="document.body.classList.add('nobar')">
         Hide
@@ -2032,6 +2868,8 @@
     </div>
 
     <div id="shell">
+      <div id="mtop"></div>
+      <div id="navscrim" onclick="toggleNav(false)"></div>
       <nav id="rail" aria-label="Main"></nav>
       <div id="main"><div id="view" class="page"></div></div>
     </div>
@@ -2042,21 +2880,16 @@
     <div id="toasts" aria-live="polite"></div>
     <input type="file" id="pf-photo" accept="image/*" hidden onchange="setPhoto(this)" />
 
-    <div id="toosmall">
-      <div class="in">
-        <h1>Best viewed on a desktop browser</h1>
-        <p class="muted">
-          This preview is desktop-only. The shipped platform will be fully
-          responsive for mentors working in the field.
-        </p>
-      </div>
-    </div>
 
     <script>
       /* ==========================================================
-   MentorHub prototype — mock data, state, router
+   Mentor Hub prototype — mock data, state, router
    No backend. State lives in memory and resets on refresh.
    ========================================================== */
+
+      /* HealthCorps brand assets, taken from healthcorps.org */
+      const HC_LOGO = "data:image/png;base64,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";
+      const HC_MARK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IArs4c6QAAAKhlWElmTU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAAEsAAAAAQAAASwAAAABAAaQAAAHAAAABDAyMTCRAQAHAAAABAECAwCgAAAHAAAABDAxMDCgAQADAAAAAQABAACgAgAEAAAAAQAAAGCgAwAEAAAAAQAAAGAAAAAA4kWTGAAAAAlwSFlzAAAuIwAALiMBeKU/dgAABERpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPHRpZmY6WVJlc29sdXRpb24+MzAwPC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpSZXNvbHV0aW9uVW5pdD4yPC90aWZmOlJlc29sdXRpb25Vbml0PgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4zMDA8L3RpZmY6WFJlc29sdXRpb24+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4xOTI8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpDb2xvclNwYWNlPjY1NTM1PC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOkV4aWZWZXJzaW9uPjAyMTA8L2V4aWY6RXhpZlZlcnNpb24+CiAgICAgICAgIDxleGlmOkNvbXBvbmVudHNDb25maWd1cmF0aW9uPgogICAgICAgICAgICA8cmRmOlNlcT4KICAgICAgICAgICAgICAgPHJkZjpsaT4xPC9yZGY6bGk+CiAgICAgICAgICAgICAgIDxyZGY6bGk+MjwvcmRmOmxpPgogICAgICAgICAgICAgICA8cmRmOmxpPjM8L3JkZjpsaT4KICAgICAgICAgICAgICAgPHJkZjpsaT4wPC9yZGY6bGk+CiAgICAgICAgICAgIDwvcmRmOlNlcT4KICAgICAgICAgPC9leGlmOkNvbXBvbmVudHNDb25maWd1cmF0aW9uPgogICAgICAgICA8ZXhpZjpGbGFzaFBpeFZlcnNpb24+MDEwMDwvZXhpZjpGbGFzaFBpeFZlcnNpb24+CiAgICAgICAgIDxleGlmOlBpeGVsWURpbWVuc2lvbj4xOTI8L2V4aWY6UGl4ZWxZRGltZW5zaW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KJSFgBAAAEzxJREFUeAHtXGusHkd5nsvuft93Lr4dE8dxEh+c0FQ2qKrapi0kKG2pUC9ESVBpfpSIEKigCFVJqURaoh41LVIvalXUlhraIlq1EEwkbkocIYXQ0kIaIJAQmgBOYhyCcZyL7XO+y+7sTJ/nnd3jY/scuz985tfO8Xw7O7s7s/s8721mdq1UlzoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BM47Avq8t7hmg0Ff/N4HLiuDv0Cbol7ztCweMXnlrOkffuZ9r/7BmueefiCEHapSFyt3+gHsN+2eciSokSrUQaX1sVPqE+4kI+Dyd9/TG2/a+ude6+u9d6XBQ3o+qEbJxidmncKPRzZKO23MD3GD943L8b8cXbjq2XjWWX7rcKtS4V0AFJuznCdPzRP0CD/fUb6+S1n7GVw3PstV63JoNblYl47c3I+0n2zcpvPeJbquVQAIxEkF0EAsiD4roBuCD36Ct1cEHa7qDQavuejOh97z7B0/88RZb86rTWhjF9qQJk62y7abK4VlltsK9UqAf43yfo8K4S9w/WJzZpLN8u2se29PowfvalWVkO2JUq7CNmZVV0pVyNhXHnUsy/4E5TLTwf+6LuyfzL7/wbmz36d3AL1SE7DIXCGXTeZ+W658UA7E18geZaW2KGN+H+V3gIRkQslnSUfAis40pM/gsTUzENMBGcelzC00Qf5wHJoSQgUivPvVWaWuw+G1E20X4WT21Cw2sCLzAI/FVttjGiaItQN0cgu2V/CMVCkpATT6BJ3PL4ALOASe9RGcZVJY12SgSes0lRl9zc/f+t8DVK+eDFyt95lINtujcLcECPjSeawTJlYcF8LMZaquX7l64+tTm5YAPIMGKC3YlPsIPsGOZXlMwQlsIeEGtZBGwLTadmAw3CAHVvmxvn4U7R1RGa4CoPQ10cwQaFwgmeUVmVLhPfQM5yqVo7ctqzS9blVJCdB4RoPnNSQBAJk2AxADZ8x6qWMZj2wo+UDNMBM02KapwpKzVdPVhf1UL9R3GBOOKGPhxNFZtPMAGZ1zv83i/LnfsMJ6YUi6XrX99ahM6nBitBmlL6LYYEkQDMvUDmyJiYg94We5Ocy6fCBVrD49PaA1nHD45/lKTR2qqvej2WlKtlwQQClvgO0zEW/2yd2AShFFVqZNCTVgXhn4OgtJozRbPCslnvssW2oBoKLU00FLBhZREyj8IIdgTZ8DIK39jlx9xNZhv+EYwwPdgMYp8SSakk5tksw6aEarDcLKOdo/z4cTEkCQo5mxMAs0NUIGMBDzI3U0TdHckKRojlpilsdr54Tgv7Q+gZM+gYc7BlOn4ViZ0TbBpilasUWZ9TSJcjwxCQkJeBqAt5IPjSfQAn7UBM1yUydOGghS4FnmltbCYHg8VYqtQs2ZadPDT81vPHT87YNHf3DJa/XSfdPW/IcuCnHGUQsIPkluQBfHCxNFMwUCAonBMCJlSkgAAMTzLTteAg6T1IJOE0SCZL8tAwm43EBtoPkxOryghktrjlS1yt5kK/9XeZbdetXmzSeqoN4HK/SfusgDxhHQgkbKxeSQDLeCDJRJCJ12wpSUAI2Ho/kRu09/ACAsTMNJUiIBYqJormLWjHsg90sYtO5/TH1xuGfhseIMjPbuzfMSMfyJ4QxGz2/5m+8cfufSQ48fsNXiLbj8fp1ZaBLbZH/I7Bf3EvtGmfXBqVy04IzW160iaRSU085CJOPov4lOgA6NDQMRhivwlvS4kERsJUpB2eaQVv9Yad3n91x8w41KDb+Hi/5HLSwYtfuP9EWDr/Wm7MZ6SG7HE+VtvdkV+k+nfnz7lZjZ+KKy5RLMF8x/M03aOnT2De1i1zIKodNm/wlTUgIk0oGZoZAhNMFjAngBgUWBPu6zjhnWgNEjDnlwd3d/w+ysNeq3str88WV3PfyaXOVbFgff/HqmijcPfLF3FMIBSHWtfWXUWG9Uub1JWXMjNM/KHJToO4mN7QveAJxdCe44LdAxJUxJCRANgKoTzQApZ3QowIuB51OjTnKUSoXgRWcYnHp1SKvyHueK6+BRN+nxS88WM3O/k/XsZM4sPXHCbvilY1n5GT8ZPWF6vSFM16zFxJ4fLaF5W2QxpkV3oJv+RIhF31EGhGQyz94bOpJRkIyAeTySo9MFGDUdHUBHgCjSSG2IJihuiYuYIdQTLFW7e+pQa4B6k9L2EVePa+vCbh3GD+aDvjbOb8/r4aV14Q6oLFv0JswyosnQny9hdixaRATFeU5yLhqAbSyz0PYHPwC1wFxtspSMAD6ROGDYFMb6TDQ/EpDQJIAY1ooGiKmGPFIzOGVtirHp52/ztb8ChvyTanqqD+c976rxveFEr7CF26Zy/WO+HH867xUvoqXtYDloh7iJck2Mm0UfTpjKiLgxR0I874P+BhJhhB2ckyglJaAHiWRcz/BTpJ5mSGAHAASJFgJ/FHoIfJTUChXW3axK3zMZxVp9X9fmZZhB3oxpi6NDP57OymwQtP0J89Lo32CCDuV9sxtao0zFuIeNoc2mfcOQSgjhTySZdh93BQLIkjDDq5KkpAQUMD1YXIEpogni8+Mn4kEsgBOAwhZnCQ2B9srUOpRY6eIorDbHjdaHx97shp0f1PV4OPD5Jm88JoH8qzbMDGYqXX8bHbxehVJj+RPtkQRwCDipDUIETZH0hx/gDSrkmIZ6NJNCScBnJ8kImEdnx0W0AUNrgugcRQsICGUfADFC4p3hmEzj4NxAjUFgoypdwGZdn0+yl2OEVmN+6ESw2YXGTXB1vccW9ndNVe92vIaU1Ah5CTRJ5ZZOHU2zDzLPCCuCjy1OYojcjsJ5RoqUjAA+TAEg6VU54iUSYnZa2899/mFLqaXtkGgJyAWcD5MTwqTuIyx6M5YsbRirYybTu/VwuNtp18MI1vgsf7eagEoLhAuSicx2pU22S76jjC8Dj/uSMsHHCZGiFNDHPhITwIGYjiaI0kdw8PTiCEUaSQFBw1bGCgANzpHncE5NtKPylm3AkG0wNr9TT0qEQbXRHKtNKgwJyCgsF2w9HS5Bx1FYsliO5i2aOulfJAHHcA5NkNxUOvzTmSD1NIRyCsBQA2hSCDwJkIeNv7RQAj4LBJlawHMBDuqBDwyE87qGQa9pXqqwlVRgHSvoLE54agQ/WsDEtUC/UTpcT4DRLElBd+A43gO37E5uBlqAe0qZkmpAj3MveEKaoJUEtGAQGMEBILREUBPEkVI4MYkJ3EUTakwxu8oFAorFL5FwvHNBny378tID9kmGaAKvAwGN/18mn+DTF6ATmDoW0jKQlIABAQHaFZGg9ON5CQB/xMywiHMEFJLQlGlGpIxrhQBMbDqEjpk1EHijKoeQM0NzaJYkcOmTgMb155NaQLKoMJwX8mCa0RHHIUxxHJB6FJA0CjqoyuoKsc00QRJ24+GFBI5U8U+wYLEpcx9FSCtsNgZnnL7j+c4hrMTCO847ijXI4whtL8UCfEbgOXUqkQwuRklMDRsW8NEY5Zvgy3ik6Ue0kaonYwC5C5TTpKQa0AdAnNsvG1sjoScRJrCUSCIBc8Iq1AghLNMcYTQA8LFagEJl4AXi+XcNQ/WFIvi9aHcOIIOjCsdiG7LFeRwDEF5pNzYee2AZB+j42XU8i2qSLiUmgPPvUHP6ADwnCZCBEIUOWoA5HADBHMGi6cGeEKNhY2C57sciy1d6yr6zdG4uDN03XTH5Vm1zjUvvc859u+jpW+CpN4ibAasSYQm40gXaasBlH+iIt8DupRr3Js44Hf4po6CdqncB8EYoIra5JYFAEBUCARIIRAsSNULGANhmGY5U+plqONnrtuavzXx4taurE1WFaecicK3n7qUwOliE4ibESSBXdEbao4RTY9h2qwongcdRdChhqJgg6kq6lFADDqp+dTmm57kSBiiICURPNAF1RIdgs45TMjIt0RCDMRjetaIHMJeHutR5rR9GiPmTw1AvTuVq1gd7fDQaPTk9m+1UwU07Uw0x8zkEEVvgaDEkgIGC2ec0kCT23RR5KzgmvDQ30xxJs0lGwE61U5YfLewKlxoZcFPeSYCYIZKAMgMkBu9CAqReoiKIe4zQw4VQkjl8Y/A1G+xvqMqMMX28FZpypBotHZo2/V8sc9Vz3v2l65thFvx7MWDrIYwVH0xICbhsGzK422beALtPmZIRwIfqc2qeoyHRgIjEsgZwBES/QAagAVy2lBCR2kBUsF6b6WzTlLJzLwX1eO71kZ4tRi/4ciuMyLOFKo+6yl5mbDjoVfWvcOk3w7b0yCaEn8OBSLps0T53kduEc1AEzYkpSEtAxYEYUcazChAocBeZlXj9QaR/OWzB3Xm8tQXnjHfeYLq83+jysLMqj31hym76EeCqdDneaLPsgJ1ezHpZfwecwb+r7Ziu8OM3yJwQjL2RWVX6V2gf+qVP4EoBb4Lmh6WYSEDalJQAfpiUExDRAIE8EkECUE8wOAuKT4yCtbaCuXJwGoMKE/tY6KX25BOjXlGV1adLs7g/09WLvlRfzSo1qqY2vDxz9cjX9uNZNfnlYOpdpZ4owxVNEX80TfIbAqgB7JbgM9riAdCyggzWrX8S2Vv/bpSax6dYfcSQPUgyjLTqQRv6KEtGPY8NuC2DmsVK1qBU+/H6yG8Oav1nG6rsmSkMgS2uK7y6fAfeeytf/P7ew08Mn1LZ8P7b77ztSxiMTdTI/+1oxh3HQO9avOMDuccIGS9aGVUCfKysaXwcAk41ylInxyooXLtfSjkFHm0f6TWAth1iR8mj2adE0hxIJIIytznEE3NrFyDs/OFPHbjl9gdf9Y9fhx/9ACKfCyeVH9lxWd1271/z+y6lHlBqAZuFY+qRhYU7vvGWj7/nRnwZc2UA2AaRE7WNck3z0/5R6qgBJ1P0ADwzmUQ2nSftr49gncuSzH0Q0eeW+6IV2FIDUDYlpLKqfw5zRx99ZNeHXvezj75t31St/27GZePeSH/re/eqM96OW1hY8NcsLGQqd6/XmRvAaQNzEAB7xgEyX7zCDBIyNEHqWN8ea8t8LTHtq4npNOBpTEfjCy988BVHtpR+qMHyW8/cR8bsGrfwk05htX1Pz6o/+MbFH/zf3A3/PuSbDsya/pcX1MKpAoxLmQZXPm9DWc8FhK9azA/64sAPzVHSqHUxsYZawE6lW9lP74ITTsYpjAMKzFqSAP61jy0ECPICvICFCQSuuSAUneAae/WWXL/h0sdu+wdc9DECtlaaWTwcwmCLk+iHAwiCLyYogk9TROYarlGIRLR3Q7fMcsqUzATNz0MD8HQSCTEagqSzHPcD9lEH84NRLkxSU4/9Apz1JvqNh7d9EBMZ504G9g0REGw+nW0kgfOoNDvc0hxhglrKUgdNaY/Jy7ly3rn7OV9nJCOAK2IEGVGMgJ/DH5CEjMAznwI6gIc/6FVQBbxY1Zv4q2cn+l1PqYX+uR5c5pMsGiMJWCAgCRL5AFgCTAJsQwT9Qlu2DRH4wu9cXZzX4+kIQBiaAfSYIekIvjHD0JBw2hYkZdCEvAq6cLAhDovuZX3bRf1tv/f8lg+s+ZEekaktXiQSDQCQogEElETAD5CMRvo56dCWo+RHh82QNGVKRsC82hIkvKS0Y4Kfy5IZgSYJUo7awH2Cz9cKYxk44j0TOOcZTGXfvvFEfsNaAG3e9WSoVMnGRfrpA8QPiCMm4BwDc4t6EBE1guVYF+u5ny6li4LUC1W/3vE8RJERCQSSowEuVDEGZ5HgsCbu01FTOlAn1ZwQwkrLNGZMX4Gz6aN50SnpxSd3ebM9PCdTGli8lwY4smYL0ICYmn64Ky03+zzYDkbiiUl+k2mARugIyX4IizFLlHjOisYP9TgF1OwDAPlgD0JI7WjLmAGV92ubqUx601XTvjftq511D2DZbKIgWhLzCM+UaiLeaIHUxf1G+hF44Rg1RrRj1ebXpTIZAbx7zMzsh3zf08N7JACVZplhIlezIKyoADDtYo2QA0LkGHDhgjuPnSuVk/LzWc98KhtAt7AAEANPXMcpVQIvU6sR6JOaR9GP5NBJp0xJCZhVb30O/wPKH2J2DB9UF9UUVk2m8NpyD/+7AHOfGXUD5B4zlggLLAwUqM/4ejPqgBPNphiP1YD67C989igkeQEzrJ+zfV1ZEGHwlpzBR01Wts1+DlHAPlYz8UZFu0XDWqOjdCmhD4gP1Vc3f3dRffgd00pfhyDw17BgMo8j+IBLVoNRAM7xVNkum26MaRGv812IIytOac48dfOxn7778Ru+esNv432h6/Ee0q/g3dKdGNpJ02xPFAmF5bbpUchp0PiaTz1/amvru7emJK1vt7H159Q/zW5VS/2laYjp6YkfZC/hu+ylJW4kTWMyW6nnFuFPzpgLak45Y3Ptl66dtbN20OcbW/jKO7bFNpewd+pX327G6els+ti+S/bFib4zWusqOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BDoEOgQ6BP5/CPwfAxU0tNQQ4CoAAAAASUVORK5CYII=";
 
       const TODAY = new Date(2026, 7, 26); // Wed 26 Aug 2026
 
@@ -2781,7 +3614,7 @@
           school: "sc5",
           mentor: "u2",
           lesson: "l3",
-          date: d(2026, 8, 23),
+          date: d(2026, 8, 20),
           time: "4:00–5:15 PM",
           expected: 28,
           status: "Delivered",
@@ -2857,7 +3690,7 @@
           ["sc9", "u10", "l6"],
         ];
         const offsets = [
-          -19, -15, -12, -9, -6, -4, -2, -1, 1, 3, 5, 7, 9, 12, 15, 18, 21,
+          -19, -15, -12, -9, -6, -5, -2, -1, 1, 2, 5, 7, 9, 13, 15, 19, 21,
         ];
         let n = 100;
         plan.forEach((p, pi) => {
@@ -3139,7 +3972,7 @@
           desc: "Four required modules before your first session",
           where: "lms",
           state: "Complete",
-          sys: "Absorb LMS",
+          sys: "LearnUpon",
         },
         {
           id: "o6",
@@ -3285,6 +4118,7 @@
           { s: "b1", label: "Today", icon: "home" },
           { s: "b2", label: "My Schedule", icon: "cal" },
           { s: "b5", label: "My Reports", icon: "file" },
+          { s: "b10", label: "Community", icon: "globe" },
           { s: "b6", label: "Training", icon: "grad" },
           { s: "b7", label: "Resources", icon: "book" },
           { s: "b8", label: "Messages", icon: "chat" },
@@ -3295,6 +4129,8 @@
           { s: "c5", label: "Mentors", icon: "users" },
           { s: "c7", label: "Schools", icon: "bank" },
           { s: "c9", label: "Lessons", icon: "book" },
+          { s: "c14", label: "Community", icon: "globe" },
+          { s: "c15", label: "Media library", icon: "image" },
           { s: "c12", label: "Requests", icon: "inbox" },
           { s: "c11", label: "Reports", icon: "chart" },
           { s: "c13", label: "Settings", icon: "cog" },
@@ -3316,7 +4152,11 @@
         c10: "c9",
       };
 
+      function toggleNav(open) {
+        document.body.classList.toggle("navopen", open);
+      }
       function go(s, p, back) {
+        toggleNav(false);
         state.route = { s, p: p || {} };
         render(back);
         const m = document.getElementById("main");
@@ -3327,6 +4167,7 @@
         if (state.role === r) return;
         state.role = r;
         state.me = r === "mentor" ? "u1" : "s1";
+        if (state.feed) state.feed.filter = "all";
         document.documentElement.setAttribute("data-role", r);
         go(r === "mentor" ? "b1" : "c1");
       }
@@ -3350,10 +4191,16 @@
         const badges = { b8: unread, c12: openReq, b5: 0 };
         if (isM && myOverdue) badges.b1 = myOverdue;
 
+        const anyBadge = Object.values(badges).some(Boolean);
+        document.getElementById("mtop").innerHTML = `
+    <button class="mt-btn" aria-label="Open menu" onclick="toggleNav(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>${anyBadge ? '<span class="mt-dot"></span>' : ""}</button>
+    <img src="${HC_LOGO}" alt="HealthCorps" />
+    <span class="grow"></span>
+    ${isM ? `<button class="mt-btn" aria-label="Post to the community" onclick="state.feed.filter='all';go('b10')">${ic("camera")}</button>` : ""}`;
         document.getElementById("rail").innerHTML = `
     <div class="rail-brand">
-      <div class="rail-logo">M</div>
-      <div class="rail-name">MentorHub</div>
+      <img class="rail-logo" src="${HC_LOGO}" alt="HealthCorps" width="150" height="27" />
+      <div class="rail-name">Mentor Hub</div>
     </div>
     <div class="rail-scope">
       <b>${isM ? "Mentor workspace" : "Program operations"}</b>
@@ -3454,7 +4301,10 @@
         if (e.target.id === "scrim") closeModal();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModal();
+        if (e.key === "Escape") {
+          closeModal();
+          toggleNav(false);
+        }
       });
 
       function soon(what) {
@@ -3600,6 +4450,7 @@
             sub: upcoming.length
               ? `You have ${upcoming.length} sessions scheduled over the next few weeks.`
               : "Nothing on your schedule right now.",
+            tools: `<button class="btn" onclick="state.feed.filter='all';go('b10');setTimeout(()=>{const t=document.getElementById('fd-text');t&&t.focus()},60)">${ic("camera")} Share from your school</button>`,
           }) +
           alerts +
           `
@@ -3674,6 +4525,8 @@
           <div class="grow small">Confirm your fall availability</div>${ic("chev", "chev")}</div>
         ${!due.length && !unsigned.length ? `<div class="list-row"><div class="small muted">Nothing outstanding.</div></div>` : ""}
       </div>
+
+      ${corpsGlimpse()}
 
       <div class="card">
         <div class="card-h"><h3 class="grow">Your schools</h3></div>
@@ -4015,6 +4868,9 @@
             text: "",
             note: "",
             photos: [],
+            consent: false,
+            share: true,
+            caption: "",
           });
 
         if (state.route.p.done) {
@@ -4105,8 +4961,15 @@
           <div style="font-weight:600;font-size:13.5px;margin-top:4px">Add a photo</div>
           <div class="tiny muted">Drag and drop, or click to browse</div>
         </div>
-        <div class="hint" style="color:var(--orange);display:flex;gap:6px;align-items:flex-start"><span style="flex:none;width:14px;height:14px;margin-top:2px">${ic("shield")}</span><span>Only upload photos covered by a signed media release for this school.</span></div>
-        ${dft.photos.length ? `<div class="thumbs">${dft.photos.map((p, i) => `<div class="thumb">${esc(p)}<button onclick="state.draft['${s.id}'].photos.splice(${i},1);render()">×</button></div>`).join("")}</div>` : ""}
+        ${dft.photos.length ? `<div class="thumbs">${dft.photos.map((p, i) => `<div class="thumb">${esc(p)}<button aria-label="Remove photo" onclick="state.draft['${s.id}'].photos.splice(${i},1);render()">×</button></div>`).join("")}</div>
+        <label class="check" id="rp-consent" style="margin-top:12px">
+          <input type="checkbox" ${dft.consent ? "checked" : ""} onchange="state.draft['${s.id}'].consent=this.checked;this.parentNode.classList.remove('err')" />
+          <span>Everyone pictured has a signed media release for ${esc(sc.name)}, or no faces are shown.</span></label>
+        <label class="check" style="margin-top:8px">
+          <input type="checkbox" ${dft.share ? "checked" : ""} onchange="state.draft['${s.id}'].share=this.checked;render()" />
+          <span>Also share to the HealthCorps community feed</span></label>
+        ${dft.share ? `<input class="inp" style="margin-top:8px" placeholder="Say something about it (shown with the photos)" value="${esc(dft.caption)}" oninput="state.draft['${s.id}'].caption=this.value" />` : ""}
+        <div class="field-err" id="rp-err"></div>` : `<div class="hint" style="display:flex;gap:6px;align-items:flex-start"><span style="flex:none;width:14px;height:14px;margin-top:2px">${ic("shield")}</span><span>Photos go to the HealthCorps media library, tagged with this school and lesson. Only include students covered by a media release.</span></div>`}
       </div>
 
       <div class="field">
@@ -4159,7 +5022,40 @@
       function submitReport(id) {
         const s = session(id);
         const dft = state.draft[id];
+        if (dft.photos.length && !dft.consent) {
+          const box = document.getElementById("rp-consent");
+          box.classList.add("err");
+          document.getElementById("rp-err").textContent =
+            "Confirm the media release before submitting photos.";
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
         s.status = "Reported";
+        if (dft.photos.length) {
+          const tones = ["m", "b", "g", "c"];
+          const photos = dft.photos.map((label, i) => ({ label, tone: tones[i % 4] }));
+          const p = {
+            id: "p" + ++postSeq,
+            by: state.me,
+            kind: "photo",
+            mins: 0,
+            pillar: pillarOf(s.lesson),
+            school: school(s.school).name,
+            audience: "all",
+            text:
+              dft.caption.trim() ||
+              `${lesson(s.lesson).title} at ${school(s.school).name} today.`,
+            photos,
+            consent: true,
+            cheers: 0,
+            comments: [],
+            hidden: !dft.share,
+            hiddenWhy: dft.share ? "" : "Report photos only, not shared to the feed",
+          };
+          if (dft.share) POSTS.unshift(p);
+          mediaFromPost(p);
+          for (let i = 0; i < photos.length; i++) MEDIA[i].source = "Session report";
+        }
         REPORTS.push({
           id: "r" + id,
           session: id,
@@ -4171,7 +5067,11 @@
           note: dft.note,
           submitted: TODAY,
         });
-        toast("Report submitted — thanks");
+        toast(
+          dft.photos.length && dft.share
+            ? "Report submitted. Your photos are on the community feed"
+            : "Report submitted. Thanks",
+        );
         go("b4", { id, done: true });
       }
     </script>
@@ -4246,7 +5146,7 @@
           head({
             title: "Training",
             sub: `${done} of ${MODULES.length} required modules complete`,
-            tools: `<span class="chip mute">Synced from Absorb LMS · 2 hours ago</span>
+            tools: `<span class="chip mute">Synced from LearnUpon · 2 hours ago</span>
            <button class="btn" onclick="lmsModal()">${ic("ext")} Open LMS</button>`,
           }) +
           `
@@ -4300,7 +5200,7 @@
         </div></div>
         <div class="card"><div class="card-b">
           <span class="eyebrow">How this works</span>
-          <p class="small muted" style="margin-top:6px">Training content lives in the LMS the program already pays for. MentorHub mirrors your completion status so you can see it next to the sessions it unlocks, rather than logging into two places to work out whether you are ready.</p>
+          <p class="small muted" style="margin-top:6px">Training content lives in the LMS the program already pays for. Mentor Hub mirrors your completion status so you can see it next to the sessions it unlocks, rather than logging into two places to work out whether you are ready.</p>
         </div></div>
       </div>
     </div>`
@@ -4394,7 +5294,7 @@
         return (
           head({
             title: "Messages",
-            sub: "Your channel to the program team",
+            sub: "Your channel to your manager and the HealthCorps team",
             tools: `<button class="btn pri" onclick="newThread()">${ic("plus")} New message</button>`,
           }) +
           `
@@ -4415,6 +5315,9 @@
           </div></div>`,
           )
           .join("")}
+        <div class="card-b tight" style="border-top:0.5px solid var(--sep);background:var(--surface-2)">
+          <p class="tiny muted">${ic("lock", "ext")} Messages here are part of your HealthCorps record and can be reviewed by program leadership. Want to talk to other mentors? Use <button class="btn ghost sm" style="padding:0 4px" onclick="go('b10')">Community</button></p>
+        </div>
       </div>
       <div class="card">
         <div class="card-h"><div class="grow"><h3>${esc(t.subject)}</h3><div class="tiny muted">${esc(t.cat)} · with the ${state.region} program team</div></div></div>
@@ -4530,9 +5433,10 @@
           <div class="card"><div class="card-b stack-xs">
             <span class="eyebrow">Clearances</span>
             <div class="row"><span style="color:var(--ok)">${ic("shield", "ext")}</span><span class="grow small">Background check</span><span class="chip ok">Valid to ${esc(me.bg)}</span></div>
+            <div class="row"><span style="color:var(--ok)">${ic("tick", "ext")}</span><span class="grow small">TB test</span><span class="chip mute">${/, CA$/.test(me.base) ? "Due Sep 18" : "Not required in " + esc(me.base.slice(-2))}</span></div>
             <div class="row"><span style="color:var(--ok)">${ic("tick", "ext")}</span><span class="grow small">HR paperwork</span><span class="chip ok">On file</span></div>
             <div class="row"><span style="color:var(--ok)">${ic("tick", "ext")}</span><span class="grow small">Payment details</span><span class="chip ok">Set up</span></div>
-            <p class="tiny muted" style="margin-top:8px">Held in the systems the program already uses. MentorHub shows status only.</p>
+            <p class="tiny muted" style="margin-top:8px">Held in the systems the program already uses. Mentor Hub shows status only.</p>
           </div></div>
         </div>
       </div>`
@@ -4631,7 +5535,7 @@
       </div>
       <div class="card" style="margin-top:18px"><div class="card-b">
         <span class="eyebrow">Why some of these leave the platform</span>
-        <p class="small muted" style="margin-top:6px">Background checks, HR paperwork and payment run in systems the organization already uses and that already work. MentorHub tracks where each one stands so nothing gets lost between them, rather than replacing them.</p>
+        <p class="small muted" style="margin-top:6px">Background checks, HR paperwork and payment run in systems the organization already uses and that already work. Mentor Hub tracks where each one stands so nothing gets lost between them, rather than replacing them.</p>
         <p class="small muted" style="margin-top:8px">Where a provider reports back automatically, a step shows <span class="chip ok">Complete</span> on its own. Where it does not, it shows <span class="chip info">Submitted</span> until a program manager confirms it.</p>
       </div></div>
       <div class="row" style="justify-content:flex-end;margin-top:16px">
@@ -4669,7 +5573,7 @@
           <div style="max-height:150px;overflow-y:auto;padding:13px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.6">
             <p><b>1. Consent before capture.</b> Photographs and video of students may only be taken where a signed media release is on file for that student at that school. Where release status is unclear, do not photograph students.</p>
             <p style="margin-top:9px"><b>2. What may be captured.</b> Wherever possible, photograph activity, materials and work products rather than faces. Group shots require every student in frame to be covered by a release.</p>
-            <p style="margin-top:9px"><b>3. Where images may go.</b> Images are uploaded only through MentorHub and only attached to the session they were taken at. They may not be stored on personal devices beyond the day of the session, shared by message, or posted to personal social media accounts under any circumstances.</p>
+            <p style="margin-top:9px"><b>3. Where images may go.</b> Images are uploaded only through Mentor Hub and only attached to the session they were taken at. They may not be stored on personal devices beyond the day of the session, shared by message, or posted to personal social media accounts under any circumstances.</p>
             <p style="margin-top:9px"><b>4. Retention.</b> Session photographs are retained for the period set by the program and deleted automatically thereafter. A parent, guardian or school may request removal of a specific image at any time.</p>
             <p style="margin-top:9px"><b>5. Reporting.</b> If you become aware that an image has been captured or shared outside this policy, tell your regional program manager the same day.</p>
           </div>
@@ -4790,7 +5694,7 @@
               kind: "report",
               s,
               urgency: 100 + daysSince(s.date),
-              issue: `Report missing`,
+              issue: daysSince(s.date) <= 1 ? "Report due" : "Report missing",
               age: plural(daysSince(s.date), "day"),
             });
           else if (s.status === "Draft" && s.date >= TODAY)
@@ -4929,7 +5833,9 @@
       ${kpi({ cap: "Active schools", v: activeSchools.length, d: `across ${new Set(activeSchools.map((s) => s.district)).size} districts`, icon: "bank", act: "go('c7')" })}
     </div>
 
-    <div class="card" style="margin-bottom:20px">
+    ${ledgerCard()}
+
+    <div class="card" id="needs" style="margin-bottom:20px;scroll-margin-top:110px">
       <div class="card-h">
         <h3 class="grow">Needs attention</h3>
         <span class="chip ${ex.length ? "warn" : "ok"}">${ex.length} open</span>
@@ -5687,6 +6593,10 @@
               <span style="color:var(--${m.bg ? "ok" : "crit"})">${ic("shield", "ext")}</span>
               <span class="grow small">Background check</span>
               <span class="chip ${m.bg ? "ok" : "crit"}">${m.bg ? "to " + m.bg : "Missing"}</span></div>
+            <div class="row">
+              <span style="color:var(--${/, CA$/.test(m.base) ? "warn" : "ok"})">${ic("tick", "ext")}</span>
+              <span class="grow small">TB test <span class="tiny muted">· California sites</span></span>
+              ${/, CA$/.test(m.base) ? '<span class="chip warn">Due Sep 18</span>' : '<span class="chip mute">Not required</span>'}</div>
           </div></div>
           <div class="card"><div class="card-b">
             <span class="eyebrow">Workload</span>
@@ -5743,7 +6653,7 @@
             return `<div class="list-row">
               <div style="color:var(--${st === "Complete" ? "ok" : "faint"})">${ic(st === "Complete" ? "tick" : "circle", "ext")}</div>
               <div class="grow"><div class="small" style="font-weight:600">${esc(s.name)}</div>
-                <div class="tiny muted">${s.sys ? esc(s.sys) : "In MentorHub"}</div></div>
+                <div class="tiny muted">${s.sys ? esc(s.sys) : "In Mentor Hub"}</div></div>
               <span class="chip ${st === "Complete" ? "ok" : st === "Submitted" ? "info" : "mute"}">${st}</span>
               ${st === "Submitted" ? `<button class="btn sm" onclick="verifyStep('${m.id}',${i})">Verify</button>` : ""}
             </div>`;
@@ -5811,9 +6721,9 @@
           `
     <div class="card">
       <div class="card-h"><h3 class="grow">Site roster</h3>
-        <span class="small muted">Schools outlast mentors — this is the record that carries across years</span></div>
+        <span class="small muted">Schools come online in waves from August to October, so mentors are trained in batches</span></div>
       <div class="tw"><table class="t">
-        <thead><tr><th>School</th><th>District</th><th>Region</th><th>Mentors</th><th>Sessions this term</th><th>Last session</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>School</th><th>District</th><th>Region</th><th>Launch</th><th>Mentors</th><th>Sessions this term</th><th>Last session</th><th>Status</th><th></th></tr></thead>
         <tbody>${list
           .map((sc) => {
             const on = SESSIONS.filter((s) => s.school === sc.id);
@@ -5822,9 +6732,10 @@
               .sort((a, b) => b.date - a.date);
             const ppl = new Set(on.map((s) => s.mentor).filter(Boolean)).size;
             return `<tr class="clickable" onclick="go('c8',{id:'${sc.id}'})">
-            <td><div class="row" style="gap:9px"><div class="av sq">${initials(sc.name)}</div>
+            <td style="min-width:230px"><div class="row" style="gap:9px;flex-wrap:nowrap"><div class="av sq">${initials(sc.name)}</div>
               <div><div class="t1">${esc(sc.name)}</div><div class="t2">${esc(sc.city)}, ${esc(sc.st)}</div></div></div></td>
             <td class="t2">${esc(sc.district)}</td><td class="t2">${esc(sc.region)}</td>
+            <td class="t2 n">${WAVES[schoolWave(sc.id)]}</td>
             <td class="n">${ppl}</td><td class="n">${on.length}</td>
             <td class="n">${past.length ? fmt(past[0].date, "short") : "—"}</td>
             <td>${sc.status === "Active" ? '<span class="chip ok">Active</span>' : '<span class="chip info">Onboarding</span>'}</td>
@@ -6710,13 +7621,13 @@
             s.date >= TODAY &&
             lesson(s.lesson).req.includes(m.id),
         ).sort((a, b) => a.date - b.date);
-        openModal(`<div class="modal-h"><div class="tiny muted" style="margin-bottom:3px">Absorb LMS${modId ? "" : " · next up for you"}</div>
+        openModal(`<div class="modal-h"><div class="tiny muted" style="margin-bottom:3px">LearnUpon${modId ? "" : " · next up for you"}</div>
       <h2>${esc(m.name)}</h2><div class="small muted">${m.core ? "Core" : "Lesson-specific"} module · ${m.mins} minutes</div></div>
     <div class="modal-b">
       <div class="prog ${has ? "ok" : ""}"><i style="width:${has ? 100 : 0}%"></i></div>
       <p class="small">${has ? "Completed — your completion is on record. Reviewing it does not change your status." : unlocks.length ? `Completing this clears you for ${plural(unlocks.length, "upcoming session")}:` : "Not required for anything currently on your schedule, but part of the full program."}</p>
       ${!has && unlocks.length ? `<div class="stack-xs">${unlocks.map((s) => `<div class="row small"><span class="grow">${esc(lesson(s.lesson).title)} · ${esc(school(s.school).name)}</span><span class="tiny muted">${fmt(s.date, "short")}</span></div>`).join("")}</div>` : ""}
-      <p class="tiny muted">In the live platform this opens the module in Absorb, and completion syncs back to MentorHub automatically.</p>
+      <p class="tiny muted">In the live platform this opens the module in LearnUpon, and completion syncs back to Mentor Hub automatically.</p>
     </div>
     <div class="modal-f"><button class="btn" onclick="closeModal()">Close</button>
       ${has ? "" : `<button class="btn pri" onclick="completeModule('${m.id}')">Complete module</button>`}</div>`);
@@ -6726,7 +7637,7 @@
         if (!me.done.includes(id)) me.done.push(id);
         closeModal();
         render();
-        toast(`${modName(id)} complete — synced from Absorb LMS`);
+        toast(`${modName(id)} complete — synced from LearnUpon`);
       }
       function sendThreadReply(id) {
         if (!need(["th-reply"])) return;
@@ -6784,12 +7695,1297 @@
     </script>
 
     <script>
+      /* ==========================================================
+   Added after the Dec 7, 2026 conversation with HealthCorps
+   (Sarah Martin, Amy Braun, Bryce Baker):
+   - a national community feed, so mentors see HealthCorps as one
+     movement across 12 states rather than one school
+   - field photos that land in a staff media library, tagged and
+     consent-checked, ready for marketing and development
+   - expected-vs-received tracking: the system knows which sessions
+     should have happened, so missing reports surface on their own
+   - grant-ready impact reporting and student-survey import
+   - security & privacy settings for under-18 data
+   ========================================================== */
+
+      Object.assign(I, {
+        heart:
+          "M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z",
+        camera:
+          "M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+        image:
+          "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 11 5-5 4 4 2-2 6 6M15.5 9.5h.01",
+        globe:
+          "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z",
+        lock: "M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1Zm2 0V8a4 4 0 1 1 8 0v3",
+        upload: "M12 15V4m0 0-4 4m4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4",
+        eyeoff:
+          "M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a15.6 15.6 0 0 1-2.4 3M6.6 6.6C4.3 8.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4.4-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2",
+        copy: "M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1ZM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1",
+        tack: "M9 4h6l-1 6 3 3H7l3-3-1-6Zm3 9v7",
+      });
+
+      /* ---------- program scale and vocabulary ---------- */
+      // Rounded, program-wide figures Sarah gave on Dec 7. This demo seeds
+      // only a slice of them, so these are shown as context, not computed.
+      const CORPS = { mentors: 300, schools: 300, states: 12 };
+
+      // HealthCorps' curriculum pillars (healthcorps.org/healthcorps-programs)
+      const PILLARS = ["Mental health", "Nutrition", "Physical activity"];
+      const PILLAR_TONE = {
+        "Mental health": "m",
+        Nutrition: "g",
+        "Physical activity": "b",
+      };
+      const TOPIC_PILLAR = {
+        "Digital wellbeing": "Mental health",
+        "Mental wellbeing": "Mental health",
+        "Social health": "Mental health",
+        "Substance awareness": "Mental health",
+        Nutrition: "Nutrition",
+        "Physical activity": "Physical activity",
+      };
+      const pillarOf = (lessonId) =>
+        TOPIC_PILLAR[(lesson(lessonId) || {}).topic] || "Mental health";
+      function pillarChip(p) {
+        if (!p) return "";
+        return `<span class="pill-k pk-${PILLAR_TONE[p]}"><i></i>${esc(p)}</span>`;
+      }
+
+      const WAVES = {
+        1: "Wave 1 · Aug 3",
+        2: "Wave 2 · Sep 14",
+        3: "Wave 3 · Oct 5",
+      };
+      const schoolWave = (id) => (school(id).status === "Onboarding" ? 2 : 1);
+
+      // "now" on the demo day, so feed timestamps read naturally
+      const NOW = new Date(TODAY.getTime() + 16 * 3600000);
+
+      /* mentors elsewhere in the country who appear in the national feed
+         but sit outside this demo's regional roster */
+      const PEOPLE = {
+        x1: { name: "Jasmine Reyes", where: "Miami, FL", region: "Southeast" },
+        x2: { name: "Kevin Osei", where: "Newark, NJ", region: "Northeast" },
+        x3: { name: "Imani Carter", where: "Bronx, NY", region: "Northeast" },
+        x4: { name: "Luis Mendoza", where: "Los Angeles, CA", region: "West" },
+      };
+
+      function person(by) {
+        if (by === "hq")
+          return { name: "HealthCorps HQ", where: "National team", region: "National", hq: true };
+        const m = mentor(by);
+        if (m) return { name: m.name, where: m.base, region: m.region, role: "Mentor" };
+        const st = STAFF.find((x) => x.id === by);
+        if (st)
+          return {
+            name: st.name,
+            where: st.region === "All" ? "National team" : st.region + " region",
+            region: st.region === "All" ? "National" : st.region,
+            role: st.role,
+            staff: true,
+          };
+        const p = PEOPLE[by];
+        return p ? { ...p, role: "Mentor", ext: true } : { name: "Someone", where: "", region: "" };
+      }
+      function avatar(by, cls) {
+        const p = person(by);
+        if (p.hq)
+          return `<div class="av hq ${cls || ""}"><img src="${HC_MARK}" alt="" /></div>`;
+        if (by === state.me && state.role === "mentor" && state.photo)
+          return `<div class="av ${cls || ""}" style="background:center/cover url('${state.photo}');color:transparent">${initials(p.name)}</div>`;
+        return `<div class="av ${p.ext ? "far" : ""} ${cls || ""}">${initials(p.name)}</div>`;
+      }
+      function agoLabel(mins) {
+        if (mins < 1) return "Just now";
+        if (mins < 60) return mins + "m";
+        if (mins < 24 * 60) return Math.round(mins / 60) + "h";
+        if (mins < 48 * 60) return "Yesterday";
+        return fmt(new Date(NOW.getTime() - mins * 60000), "short");
+      }
+
+      /* ---------- community posts ---------- */
+      let POSTS = [
+        {
+          id: "p1",
+          by: "hq",
+          kind: "hq",
+          pinned: true,
+          mins: 60 * 26,
+          text: "Welcome to the 2026–27 school year, Corps. Around 300 of you are teaching in 300 schools across 12 states this year, the biggest HealthCorps team we've ever had. Use this space to share wins, borrow good ideas and ask each other anything. Wave 2 schools start the week of Sep 14.",
+          photos: [],
+          cheers: 86,
+          comments: [
+            { by: "u9", text: "Atlanta checking in. Northside starts Monday!", mins: 60 * 24 },
+            { by: "x4", text: "LA crew is ready.", mins: 60 * 23 },
+          ],
+        },
+        {
+          id: "p2",
+          by: "x1",
+          kind: "photo",
+          mins: 180,
+          pillar: "Nutrition",
+          school: "Bayside Middle School",
+          text: "First week at Bayside and the 7th graders already have strong opinions about sports drinks. We did the sugar-cube demo and three of them asked to make posters for the cafeteria.",
+          photos: [
+            { label: "Sugar-cube demo", tone: "g" },
+            { label: "Cafeteria poster drafts", tone: "m" },
+          ],
+          consent: true,
+          cheers: 24,
+          comments: [
+            { by: "u2", text: "The sugar cubes never miss. 20 oz bottle or the can?", mins: 150 },
+            { by: "x1", text: "20 oz. Audible gasps.", mins: 140 },
+          ],
+        },
+        {
+          id: "p3",
+          by: "u2",
+          kind: "tip",
+          mins: 300,
+          pillar: "Mental health",
+          school: "Ridgeview Middle School",
+          text: "Tip for anyone teaching Vaping: What's Actually in It. If the projector is slow, skip the video and go straight to the ingredient-label card sort. Got way more conversation out of my group.",
+          photos: [],
+          cheers: 17,
+          comments: [{ by: "x3", text: "Stealing this for Thursday.", mins: 280 }],
+        },
+        {
+          id: "p4",
+          by: "x3",
+          kind: "photo",
+          mins: 60 * 20,
+          pillar: "Physical activity",
+          school: "Hudson Heights Middle School",
+          text: "Turned the movement-break circuit into a relay at Hudson Heights. Two teachers joined in and now want it every week.",
+          photos: [
+            { label: "Relay circuit", tone: "b" },
+            { label: "Team huddle (no faces)", tone: "c" },
+            { label: "Station cards", tone: "g" },
+          ],
+          consent: true,
+          cheers: 41,
+          comments: [],
+        },
+        {
+          id: "p5",
+          by: "x4",
+          kind: "question",
+          mins: 60 * 22,
+          pillar: "Mental health",
+          text: "Anyone have a good opener for Managing Stress with 9th graders? My group stays quiet for the first ten minutes.",
+          photos: [],
+          cheers: 6,
+          comments: [
+            { by: "u11", text: "Rose, bud, thorn in pairs first, then share out. Much lower stakes than the whole room.", mins: 60 * 21 },
+            { by: "u5", text: "I do a one-minute anonymous sticky-note wall: what's stressing teens this week?", mins: 60 * 20 },
+            { by: "x2", text: "Music on while they walk in. Sounds small, changes everything.", mins: 60 * 19 },
+          ],
+        },
+        {
+          id: "p6",
+          by: "u1",
+          kind: "photo",
+          mins: 60 * 48 + 30,
+          pillar: "Mental health",
+          school: "Ocotillo Elementary",
+          text: "Screens & Sleep pledge wall at Ocotillo. Every student picked one thing to try this week. Most popular: phone charges outside my room.",
+          photos: [{ label: "Pledge wall", tone: "m" }],
+          consent: true,
+          cheers: 33,
+          comments: [
+            { by: "s1", text: "Love this, Maya. Sharing it with the national team.", mins: 60 * 46 },
+          ],
+        },
+        {
+          id: "p7",
+          by: "u10",
+          kind: "win",
+          mins: 60 * 50,
+          pillar: "Nutrition",
+          school: "Marquette Middle School",
+          text: "Marquette's principal asked if we can run Nutrition on a Budget for parents at back-to-school night. Working with Omar on it.",
+          photos: [],
+          cheers: 28,
+          comments: [],
+        },
+      ];
+      let postSeq = 100;
+
+      /* ---------- media library ---------- */
+      let MEDIA = [];
+      function mediaFromPost(p) {
+        p.photos.forEach((ph, i) => {
+          MEDIA.unshift({
+            id: p.id + "-" + i,
+            label: ph.label,
+            tone: ph.tone,
+            by: p.by,
+            school: p.school || "—",
+            region: person(p.by).region,
+            pillar: p.pillar || "Mental health",
+            date: new Date(NOW.getTime() - p.mins * 60000),
+            source: "Community post",
+            post: p.id,
+            consent: p.consent ? "Confirmed" : "Needs check",
+            use: [],
+          });
+        });
+      }
+      (function seedMedia() {
+        const names = [
+          "Group activity",
+          "Worksheet wall",
+          "Session setup",
+          "Student poster",
+          "Movement circuit",
+          "Snack swap demo",
+          "Pledge cards",
+          "Label-reading station",
+        ];
+        const tones = ["m", "b", "g", "c"];
+        let k = 0;
+        REPORTS.filter((r) => r.photos > 0)
+          .slice(0, 18)
+          .forEach((r, i) => {
+            const s = session(r.session);
+            if (!s || !s.mentor) return;
+            const sc = school(s.school);
+            for (let j = 0; j < r.photos; j++)
+              MEDIA.push({
+                id: "rm" + k++,
+                label: names[(i + j) % names.length],
+                tone: tones[(i * 2 + j) % 4],
+                by: s.mentor,
+                school: sc.name,
+                region: sc.region,
+                pillar: pillarOf(s.lesson),
+                date: s.date,
+                source: "Session report",
+                consent: i % 6 === 4 ? "Needs check" : "Confirmed",
+                use:
+                  i % 6 === 4
+                    ? []
+                    : i % 3 === 0
+                      ? ["Social", "Donor updates"]
+                      : i % 4 === 1
+                        ? ["Grant reports"]
+                        : [],
+              });
+          });
+        POSTS.slice()
+          .reverse()
+          .forEach(mediaFromPost);
+        MEDIA.sort((a, b) => b.date - a.date);
+      })();
+
+      function phTile(ph, extra) {
+        return `<button type="button" class="ph t-${ph.tone}" ${extra || ""}>${ic("image", "ph-ic")}<span>${esc(ph.label)}</span></button>`;
+      }
+      function phGrid(photos, postId) {
+        if (!photos.length) return "";
+        const n = Math.min(photos.length, 3);
+        return `<div class="phgrid n${n}">${photos
+          .slice(0, 3)
+          .map((ph, i) =>
+            phTile(ph, `onclick="photoModal('${postId}',${i})" aria-label="Open photo: ${esc(ph.label)}"`),
+          )
+          .join("")}</div>`;
+      }
+      function photoModal(postId, i) {
+        const p = POSTS.find((x) => x.id === postId);
+        const ph = p.photos[i];
+        const who = person(p.by);
+        openModal(`
+    <div class="modal-h"><h2>${esc(ph.label)}</h2>
+      <div class="small muted">${esc(who.name)}${p.school ? " · " + esc(p.school) : ""} · ${agoLabel(p.mins)}</div></div>
+    <div class="modal-b stack-s">
+      <div class="phgrid n1">${phTile(ph, 'style="min-height:300px;cursor:default"')}</div>
+      <div class="row">${pillarChip(p.pillar)}<span class="chip ok">${ic("shield", "ext")} Media release confirmed</span></div>
+      <p class="tiny muted">Every photo posted here is also saved to the HealthCorps media library, tagged with the school, pillar and mentor, so the team can use it in reports and donor updates without asking for it again.</p>
+    </div>
+    <div class="modal-f"><button class="btn pri" onclick="closeModal()">Done</button></div>`);
+      }
+
+      /* ---------- feed state ---------- */
+      state.feed = {
+        filter: "all",
+        text: "",
+        photos: [],
+        pillar: "",
+        school: "",
+        audience: "all",
+        consent: false,
+        pin: false,
+        open: {},
+        cdraft: {},
+      };
+      function mySchools() {
+        return [
+          ...new Set(
+            SESSIONS.filter((s) => s.mentor === state.me).map((s) => s.school),
+          ),
+        ].map(school);
+      }
+
+      function visiblePosts(isStaff) {
+        const f = state.feed.filter;
+        const myRegion = isStaff ? null : mentor(state.me).region;
+        return POSTS.filter((p) => {
+          const who = person(p.by);
+          if (p.hidden && !(isStaff && (f === "all" || f === "hidden")))
+            return false;
+          if (f === "hidden") return p.hidden;
+          if (!isStaff && p.audience === "region" && who.region !== myRegion)
+            return false;
+          if (f === "region") return who.region === myRegion;
+          if (f === "photos") return p.photos.length > 0;
+          if (f === "tips") return p.kind === "tip" || p.kind === "question";
+          if (f === "hq") return who.hq || who.staff;
+          return true;
+        }).sort(
+          (a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || a.mins - b.mins,
+        );
+      }
+
+      function postCard(p, isStaff) {
+        const who = person(p.by);
+        const open = state.feed.open[p.id];
+        const shown = open ? p.comments : p.comments.slice(-2);
+        const meta = [
+          who.hq ? "" : who.role || "Mentor",
+          p.school,
+          who.hq ? "" : who.where,
+          agoLabel(p.mins),
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        return `<article class="card post ${p.hidden ? "hidden-post" : ""}">
+      <div class="post-h">
+        ${avatar(p.by)}
+        <div class="grow">
+          <div class="post-who">${esc(who.name)}${who.hq ? ' <span class="chip info">HQ</span>' : ""}${p.by === state.me ? ' <span class="chip mute">You</span>' : ""}</div>
+          <div class="tiny muted">${esc(meta)}${p.audience === "region" ? " · " + esc(who.region) + " region only" : ""}</div>
+        </div>
+        ${p.pinned ? `<span class="chip mute">${ic("tack", "ext")} Pinned</span>` : ""}
+        ${p.kind === "question" ? '<span class="chip warn">Question</span>' : ""}
+        ${pillarChip(p.pillar)}
+      </div>
+      ${p.hidden ? `<div class="post-b small" style="color:var(--red)">${ic("eyeoff", "ext")} Hidden by staff${p.hiddenWhy ? " · " + esc(p.hiddenWhy) : ""}. Mentors can't see it; it stays in the record.</div>` : ""}
+      <div class="post-b">${esc(p.text)}</div>
+      ${phGrid(p.photos, p.id)}
+      <div class="post-actions">
+        <button class="pa ${p.cheered ? "on" : ""}" aria-pressed="${p.cheered ? "true" : "false"}" onclick="cheer('${p.id}')">${ic("heart")} Cheer <span class="num">${p.cheers}</span></button>
+        <button class="pa" onclick="openComments('${p.id}')">${ic("chat")} ${p.comments.length ? plural(p.comments.length, "comment") : "Comment"}</button>
+        <span class="grow"></span>
+        ${
+          isStaff
+            ? `<button class="pa" onclick="pinPost('${p.id}')">${ic("tack")} ${p.pinned ? "Unpin" : "Pin"}</button>
+               ${p.hidden ? `<button class="pa" onclick="unhidePost('${p.id}')">Restore</button>` : `<button class="pa danger" onclick="hidePostModal('${p.id}')">${ic("eyeoff")} Hide</button>`}`
+            : ""
+        }
+      </div>
+      ${
+        p.comments.length || open
+          ? `<div class="cmts">
+        ${!open && p.comments.length > 2 ? `<button class="btn ghost sm" style="margin:-2px 0 4px -8px" onclick="openComments('${p.id}')">View all ${p.comments.length} comments</button>` : ""}
+        ${shown
+          .map((c) => {
+            const cw = person(c.by);
+            return `<div class="cmt">${avatar(c.by)}<div class="bub"><b>${esc(cw.name)}</b>${esc(c.text)}<div class="tiny muted" style="margin-top:2px">${agoLabel(c.mins)}</div></div></div>`;
+          })
+          .join("")}
+        ${
+          open
+            ? `<div class="row" style="margin-top:6px;flex-wrap:nowrap">
+          <input class="inp" id="cm-${p.id}" placeholder="Add a comment" value="${esc(state.feed.cdraft[p.id] || "")}" oninput="state.feed.cdraft['${p.id}']=this.value" onkeydown="if(event.key==='Enter'){addComment('${p.id}')}" />
+          <button class="btn sm pri" onclick="addComment('${p.id}')">Send</button></div>`
+            : ""
+        }
+      </div>`
+          : ""
+      }
+    </article>`;
+      }
+
+      function composer(isStaff) {
+        const f = state.feed;
+        const me = isStaff ? null : mentor(state.me);
+        const schools = isStaff ? [] : mySchools();
+        return `<div class="card composer"><div class="card-b">
+      <div class="row-t">
+        ${isStaff ? avatar("hq") : avatar(state.me)}
+        <div class="grow">
+          <textarea class="inp" id="fd-text" placeholder="${isStaff ? "Post an announcement to every mentor as HealthCorps HQ" : "Share a win, a tip or a question with the Corps"}" oninput="state.feed.text=this.value">${esc(f.text)}</textarea>
+          ${
+            f.photos.length
+              ? `<div class="thumbs">${f.photos
+                  .map(
+                    (ph, i) =>
+                      `<div class="thumb ph t-${ph.tone}" style="color:#fff;font-weight:600;align-items:center;justify-content:center;min-height:66px">${esc(ph.label)}<button aria-label="Remove photo" onclick="state.feed.photos.splice(${i},1);render()">×</button></div>`,
+                  )
+                  .join("")}</div>
+            <label class="check" id="fd-consent" style="margin-top:10px">
+              <input type="checkbox" ${f.consent ? "checked" : ""} onchange="state.feed.consent=this.checked;this.parentNode.classList.remove('err')" />
+              <span>Everyone pictured has a signed media release for this school, or no faces are shown.</span></label>`
+              : ""
+          }
+          <div class="tools">
+            <button class="btn sm" onclick="feedAddPhoto()">${ic("camera")} Photo</button>
+            <select class="inp" aria-label="Pillar" onchange="state.feed.pillar=this.value">
+              <option value="">Pillar</option>
+              ${PILLARS.map((p) => `<option ${f.pillar === p ? "selected" : ""}>${p}</option>`).join("")}
+            </select>
+            ${
+              isStaff
+                ? `<label class="check small" style="align-items:center"><input type="checkbox" ${f.pin ? "checked" : ""} onchange="state.feed.pin=this.checked" /> Pin to the top</label>`
+                : `<select class="inp" aria-label="School" onchange="state.feed.school=this.value">
+              <option value="">School</option>
+              ${schools.map((sc) => `<option ${f.school === sc.name ? "selected" : ""}>${esc(sc.name)}</option>`).join("")}
+            </select>
+            <select class="inp" aria-label="Who can see this" onchange="state.feed.audience=this.value">
+              <option value="all" ${f.audience === "all" ? "selected" : ""}>All of HealthCorps</option>
+              <option value="region" ${f.audience === "region" ? "selected" : ""}>${esc(me.region)} region only</option>
+            </select>`
+            }
+            <span class="grow"></span>
+            <button class="btn pri" onclick="publishPost(${isStaff ? "true" : "false"})">${isStaff ? "Post as HQ" : "Post"}</button>
+          </div>
+          <div class="field-err" id="fd-err"></div>
+        </div>
+      </div>
+    </div></div>`;
+      }
+
+      function feedAddPhoto() {
+        const f = state.feed;
+        f.text = (document.getElementById("fd-text") || {}).value ?? f.text;
+        const names = [
+          "Poster wall",
+          "Group activity (no faces)",
+          "Healthy snack demo",
+          "Station setup",
+          "Pledge cards",
+        ];
+        const tones = ["m", "b", "g", "c", "m"];
+        const k = (f.photos.length + POSTS.length) % names.length;
+        f.photos.push({ label: names[k], tone: tones[k] });
+        if (!f.school && state.role === "mentor") {
+          const sc = mySchools()[0];
+          if (sc) f.school = sc.name;
+        }
+        render();
+      }
+
+      function publishPost(isStaff) {
+        const f = state.feed;
+        const el = document.getElementById("fd-text");
+        const text = (el ? el.value : f.text).trim();
+        const err = document.getElementById("fd-err");
+        if (!text && !f.photos.length) {
+          err.textContent = "Write something or add a photo first.";
+          el && el.focus();
+          return;
+        }
+        if (f.photos.length && !f.consent) {
+          document.getElementById("fd-consent").classList.add("err");
+          err.textContent =
+            "Confirm the media release before posting photos of students.";
+          return;
+        }
+        const p = {
+          id: "p" + ++postSeq,
+          by: isStaff ? "hq" : state.me,
+          kind: isStaff
+            ? "hq"
+            : f.photos.length
+              ? "photo"
+              : /\?\s*$/.test(text)
+                ? "question"
+                : "win",
+          mins: 0,
+          pillar: f.pillar || null,
+          school: isStaff ? null : f.school || null,
+          audience: isStaff ? "all" : f.audience,
+          text,
+          photos: f.photos.slice(),
+          consent: f.photos.length > 0,
+          cheers: 0,
+          comments: [],
+          pinned: isStaff && f.pin,
+        };
+        POSTS.unshift(p);
+        mediaFromPost(p);
+        const hadPhotos = f.photos.length;
+        Object.assign(f, {
+          text: "",
+          photos: [],
+          pillar: "",
+          consent: false,
+          pin: false,
+          filter: "all",
+        });
+        toast(
+          hadPhotos
+            ? "Posted. Photos also saved to the media library"
+            : isStaff
+              ? "Announcement posted to every mentor"
+              : "Posted to the HealthCorps community",
+        );
+        render();
+      }
+
+      function cheer(id) {
+        const p = POSTS.find((x) => x.id === id);
+        p.cheered = !p.cheered;
+        p.cheers += p.cheered ? 1 : -1;
+        render();
+      }
+      function openComments(id) {
+        state.feed.open[id] = true;
+        render();
+        const el = document.getElementById("cm-" + id);
+        if (el) el.focus();
+      }
+      function addComment(id) {
+        const el = document.getElementById("cm-" + id);
+        const text = el ? el.value.trim() : "";
+        if (!text) {
+          el && el.focus();
+          return;
+        }
+        const p = POSTS.find((x) => x.id === id);
+        p.comments.push({
+          by: state.role === "staff" ? state.me : state.me,
+          text,
+          mins: 0,
+        });
+        state.feed.cdraft[id] = "";
+        render();
+        const again = document.getElementById("cm-" + id);
+        if (again) again.focus();
+      }
+      function pinPost(id) {
+        const p = POSTS.find((x) => x.id === id);
+        p.pinned = !p.pinned;
+        AUDIT.unshift([
+          "Just now",
+          STAFF.find((s) => s.id === state.me).name,
+          p.pinned ? "Pinned a community post" : "Unpinned a community post",
+          person(p.by).name,
+        ]);
+        toast(p.pinned ? "Pinned to the top of the feed" : "Unpinned");
+        render();
+      }
+      function hidePostModal(id) {
+        const p = POSTS.find((x) => x.id === id);
+        openModal(`
+    <div class="modal-h"><h2>Hide this post?</h2>
+      <div class="small muted">${esc(person(p.by).name)} · ${agoLabel(p.mins)}</div></div>
+    <div class="modal-b stack-s">
+      <p class="small">Mentors will stop seeing it right away. The post stays in the record with your name and reason, and you can restore it later.</p>
+      <div class="field"><label>Reason</label>
+        <select class="inp" id="hide-why">
+          <option>Shows a student without a media release</option>
+          <option>Shares a student's personal information</option>
+          <option>Not in line with community guidelines</option>
+          <option>Duplicate or posted by mistake</option>
+        </select></div>
+    </div>
+    ${modalFoot("Hide post", `hidePost('${id}')`, true)}`);
+      }
+      function hidePost(id) {
+        const p = POSTS.find((x) => x.id === id);
+        p.hidden = true;
+        p.hiddenWhy = val("hide-why");
+        AUDIT.unshift([
+          "Just now",
+          STAFF.find((s) => s.id === state.me).name,
+          "Hid a community post",
+          person(p.by).name + " · " + p.hiddenWhy,
+        ]);
+        closeModal();
+        toast("Post hidden. It stays in the record");
+        render();
+      }
+      function unhidePost(id) {
+        const p = POSTS.find((x) => x.id === id);
+        p.hidden = false;
+        toast("Post restored");
+        render();
+      }
+
+      function feedFilters(isStaff) {
+        const f = state.feed.filter;
+        const opts = isStaff
+          ? [
+              ["all", "Everything"],
+              ["photos", "Photos"],
+              ["tips", "Tips & questions"],
+              ["hq", "From HQ"],
+              ["hidden", "Hidden"],
+            ]
+          : [
+              ["all", "Everyone"],
+              ["region", "My region"],
+              ["photos", "Photos"],
+              ["tips", "Tips & questions"],
+              ["hq", "From HQ"],
+            ];
+        return `<div class="seg scroll" style="display:inline-flex;margin-bottom:14px">${opts
+          .map(
+            ([k, lb]) =>
+              `<button class="${f === k ? "on" : ""}" onclick="state.feed.filter='${k}';render()">${lb}</button>`,
+          )
+          .join("")}</div>`;
+      }
+
+      function regionPulse() {
+        const recent = POSTS.filter((p) => p.mins < 7 * 24 * 60 && !p.hidden);
+        const rows = [...REGIONS, "National"]
+          .map((r) => ({
+            r,
+            n: recent.filter((p) => person(p.by).region === r).length,
+          }))
+          .filter((x) => x.n);
+        const max = Math.max(1, ...rows.map((x) => x.n));
+        return `<div class="bars">${rows
+          .map(
+            (b) => `<div class="barrow"><span class="small">${b.r}</span>
+          <div class="track"><i style="width:${Math.round((b.n / max) * 100)}%;background:var(--hc-grad)"></i></div>
+          <span class="val">${b.n}</span></div>`,
+          )
+          .join("")}</div>`;
+      }
+
+      /* ---------- B10 Community (mentor) ---------- */
+      SCREENS.b10 = () => {
+        const list = visiblePosts(false);
+        const me = mentor(state.me);
+        return (
+          head({
+            title: "Community",
+            sub: `Mentors and staff across HealthCorps · you're in the ${esc(me.region)} region`,
+          }) +
+          `
+    <div class="cols cols-65">
+      <div class="stack-s">
+        ${composer(false)}
+        <div>${feedFilters(false)}
+          <div class="stack-s">${list.length ? list.map((p) => postCard(p, false)).join("") : `<div class="card">${emptyState("chat", "Nothing here yet", "Be the first: share a photo or a tip from your school this week.")}</div>`}</div>
+        </div>
+      </div>
+      <div class="stack-s">
+        <div class="ribbon">
+          <div class="rb-k">This year's Corps</div>
+          <div class="corps-nums" style="margin-top:8px">
+            <div><div class="bignum">${CORPS.mentors}</div><div class="tiny" style="opacity:.9">mentors</div></div>
+            <div><div class="bignum">${CORPS.schools}</div><div class="tiny" style="opacity:.9">schools</div></div>
+            <div><div class="bignum">${CORPS.states}</div><div class="tiny" style="opacity:.9">states</div></div>
+          </div>
+          <div class="rb-s">One movement: Teens Make Health Happen. You're part of it.</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3 class="grow">This week's prompt</h3>${avatar("hq")}</div>
+          <div class="card-b">
+            <p class="small">Show us something your teens made: a poster, a pledge wall, a recipe card. We'll feature favorites in the October newsletter.</p>
+            <button class="btn wide" style="margin-top:12px" onclick="feedAddPhoto();setTimeout(()=>{const t=document.getElementById('fd-text');t&&t.focus()},50)">${ic("camera")} Share a photo</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3 class="grow">Posting this week</h3><span class="tiny muted">by region</span></div>
+          <div class="card-b">${regionPulse()}</div>
+        </div>
+        <div class="card"><div class="card-b">
+          <span class="eyebrow">${ic("lock", "ext")} On the record</span>
+          <p class="tiny muted" style="margin-top:6px">Posts and comments are visible to HealthCorps mentors and staff and are kept as part of the program record, like your session reports. Never post a student's name, and only post faces covered by a media release.</p>
+        </div></div>
+      </div>
+    </div>`
+        );
+      };
+
+      /* ---------- C14 Community (staff) ---------- */
+      SCREENS.c14 = () => {
+        const list = visiblePosts(true);
+        const week = POSTS.filter((p) => p.mins < 7 * 24 * 60);
+        const posters = new Set(
+          week.filter((p) => !person(p.by).hq && !person(p.by).staff).map((p) => p.by),
+        );
+        const regions = new Set(
+          week.map((p) => person(p.by).region).filter((r) => r !== "National"),
+        );
+        const cmts = week.reduce((n, p) => n + p.comments.length, 0);
+        return (
+          head({
+            title: "Community",
+            sub: "The national mentor feed · moderated by program staff",
+          }) +
+          `
+    <div class="cols cols-65">
+      <div class="stack-s">
+        ${composer(true)}
+        <div>${feedFilters(true)}
+          <div class="stack-s">${list.length ? list.map((p) => postCard(p, true)).join("") : `<div class="card">${emptyState("chat", "No posts match", "Switch the filter back to Everything to see the whole feed.")}</div>`}</div>
+        </div>
+      </div>
+      <div class="stack-s">
+        <div class="card">
+          <div class="card-h"><h3 class="grow">This week</h3></div>
+          <div class="card-b">
+            <div class="cols cols-2" style="gap:14px">
+              <div><div class="bignum acc">${week.length}</div><div class="tiny muted">posts</div></div>
+              <div><div class="bignum">${cmts}</div><div class="tiny muted">comments</div></div>
+              <div><div class="bignum">${posters.size}</div><div class="tiny muted">mentors posting</div></div>
+              <div><div class="bignum">${regions.size}</div><div class="tiny muted">regions represented</div></div>
+            </div>
+          </div>
+          <div class="card-b" style="border-top:0.5px solid var(--sep)">${regionPulse()}</div>
+        </div>
+        <div class="card"><div class="card-b">
+          <span class="eyebrow">${ic("lock", "ext")} Record keeping</span>
+          <p class="tiny muted" style="margin-top:6px">Every post, comment and message is retained for seven years and can be exported per mentor for an HR review. Hidden posts disappear for mentors but stay in the record with who hid them and why.</p>
+          <button class="btn sm" style="margin-top:10px" onclick="state.tab.c13='audit';go('c13')">Open audit log</button>
+        </div></div>
+        <div class="card"><div class="card-b">
+          <span class="eyebrow">Photos</span>
+          <p class="small" style="margin-top:6px">${MEDIA.filter((m) => m.source === "Community post").length} photos from the feed are in the media library.</p>
+          <button class="btn sm" style="margin-top:10px" onclick="go('c15')">${ic("image")} Media library</button>
+        </div></div>
+      </div>
+    </div>`
+        );
+      };
+
+      /* ---------- C15 Media library (staff) ---------- */
+      SCREENS.c15 = () => {
+        const f = state.view.c15 || "all";
+        const pf = state.view.c15p || "";
+        const scoped = MEDIA.filter(
+          (m) =>
+            (state.region === "All" ||
+              m.region === state.region ||
+              m.region === "National") &&
+            (!pf || m.pillar === pf),
+        );
+        const list = scoped.filter((m) =>
+          f === "review"
+            ? m.consent !== "Confirmed"
+            : f === "approved"
+              ? m.use.length > 0
+              : true,
+        );
+        const ok = scoped.filter((m) => m.consent === "Confirmed").length;
+        const approved = scoped.filter((m) => m.use.length).length;
+        const schoolsN = new Set(scoped.map((m) => m.school)).size;
+        return (
+          head({
+            title: "Media library",
+            sub: "Photos from session reports and the community feed, tagged and consent-checked",
+            tools: `<select class="inp" style="width:auto" onchange="state.region=this.value;render()">
+        ${["All", ...REGIONS].map((r) => `<option ${state.region === r ? "selected" : ""}>${r}</option>`).join("")}</select>
+      <select class="inp" style="width:auto" aria-label="Pillar" onchange="state.view.c15p=this.value;render()">
+        <option value="">All pillars</option>${PILLARS.map((p) => `<option ${pf === p ? "selected" : ""}>${p}</option>`).join("")}</select>`,
+          }) +
+          `
+    <div class="cols cols-4" style="margin-bottom:20px">
+      ${kpi({ cap: "Photos", v: scoped.length, d: state.region === "All" ? "All regions" : state.region + " and national", icon: "image" })}
+      ${kpi({ cap: "Media release confirmed", v: pct(ok, scoped.length) + "%", d: `${scoped.length - ok} need a check before use`, icon: "shield", pct: pct(ok, scoped.length), tone: ok === scoped.length ? "ok" : "warn", act: "state.view.c15='review';render()" })}
+      ${kpi({ cap: "Approved for use", v: approved, d: "Social, donor updates or grants", icon: "tick", act: "state.view.c15='approved';render()" })}
+      ${kpi({ cap: "Schools represented", v: schoolsN, d: "In this view", icon: "bank" })}
+    </div>
+    <div class="spread" style="margin-bottom:14px">
+      <div class="seg scroll" style="display:inline-flex">${[
+        ["all", "All photos"],
+        ["review", "Needs a release check"],
+        ["approved", "Approved for use"],
+      ]
+        .map(
+          ([k, lb]) =>
+            `<button class="${f === k ? "on" : ""}" onclick="state.view.c15='${k}';render()">${lb}</button>`,
+        )
+        .join("")}</div>
+      <span class="phase-tag" title="Discussed on Dec 7 as a later phase">Next phase: auto-tagging and draft donor updates</span>
+    </div>
+    ${
+      list.length
+        ? `<div class="mgrid">${list
+            .map(
+              (m) => `<button type="button" class="mcard" onclick="mediaModal('${m.id}')">
+        <div class="ph t-${m.tone}">${ic("image", "ph-ic")}<span>${esc(m.label)}</span></div>
+        <div class="mb">
+          <div class="mt">${esc(m.school)}</div>
+          <div class="tiny muted">${esc(person(m.by).name)} · ${fmt(m.date, "short")} · ${esc(m.source)}</div>
+          <div class="row" style="gap:6px;margin-top:8px">${pillarChip(m.pillar)}
+            ${m.consent === "Confirmed" ? '<span class="chip ok">Release ✓</span>' : '<span class="chip warn">Check release</span>'}
+            ${m.use.length ? `<span class="chip info">${m.use.length === 1 ? esc(m.use[0]) : m.use.length + " uses"}</span>` : ""}</div>
+        </div></button>`,
+            )
+            .join("")}</div>`
+        : `<div class="card">${emptyState("image", "No photos match", "Clear the pillar filter or switch to All photos.")}</div>`
+    }`
+        );
+      };
+
+      function mediaModal(id) {
+        const m = MEDIA.find((x) => x.id === id);
+        const okRelease = m.consent === "Confirmed";
+        const USES = ["Social", "Donor updates", "Grant reports"];
+        openModal(`
+    <div class="modal-h"><h2>${esc(m.label)}</h2>
+      <div class="small muted">${esc(m.school)} · ${esc(person(m.by).name)} · ${fmt(m.date, "long")}</div></div>
+    <div class="modal-b stack-s">
+      <div class="phgrid n1">${phTile(m, 'style="min-height:240px;cursor:default"')}</div>
+      <div class="row">${pillarChip(m.pillar)}<span class="chip mute">${esc(m.source)}</span><span class="chip mute">${esc(m.region)}</span></div>
+      ${
+        okRelease
+          ? `<div class="alert ok" style="margin:0">${ic("shield", "ic")}<div class="txt">Media release confirmed for everyone pictured.</div></div>`
+          : `<div class="alert" style="margin:0">${ic("warn", "ic")}<div class="txt"><b>Release not confirmed.</b> Check the school's media release list before this photo is used anywhere outside the program.</div>
+             <button class="btn sm" onclick="confirmRelease('${m.id}')">Mark confirmed</button></div>`
+      }
+      <div class="field"><label>Approved for</label>
+        <div class="stack-xs">${USES.map(
+          (u) => `<label class="check"><input type="checkbox" class="m-use" value="${u}" ${m.use.includes(u) ? "checked" : ""} ${okRelease ? "" : "disabled"} /> <span>${u}</span></label>`,
+        ).join("")}</div>
+        ${okRelease ? "" : '<span class="hint">Unlocks once the media release is confirmed.</span>'}
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn" onclick="toast('Download started: ${esc(slug(m.label))}.jpg')">${ic("down")} Download</button>
+      <span class="grow"></span>
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="saveMediaUse('${m.id}')">Save</button>
+    </div>`);
+      }
+      function confirmRelease(id) {
+        const m = MEDIA.find((x) => x.id === id);
+        m.consent = "Confirmed";
+        AUDIT.unshift([
+          "Just now",
+          STAFF.find((s) => s.id === state.me).name,
+          "Confirmed a media release",
+          m.school + " · " + m.label,
+        ]);
+        mediaModal(id);
+        render();
+      }
+      function saveMediaUse(id) {
+        const m = MEDIA.find((x) => x.id === id);
+        m.use = [...document.querySelectorAll(".m-use:checked")].map(
+          (x) => x.value,
+        );
+        closeModal();
+        toast(m.use.length ? "Approved for " + m.use.join(", ").toLowerCase() : "Saved");
+        render();
+      }
+
+      /* ---------- expected vs received (staff dashboard) ---------- */
+      function sameDay(a, b) {
+        return (
+          a.getFullYear() === b.getFullYear() &&
+          a.getMonth() === b.getMonth() &&
+          a.getDate() === b.getDate()
+        );
+      }
+      function weekLedger() {
+        // the last two school weeks, Monday to Friday
+        const mon = new Date(
+          TODAY.getFullYear(),
+          TODAY.getMonth(),
+          TODAY.getDate() - ((TODAY.getDay() + 6) % 7) - 7,
+        );
+        return [0, 1, 2, 3, 4, 7, 8, 9, 10, 11].map((i) => {
+          const day = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+          const list = SESSIONS.filter(
+            (s) => inScope(s) && sameDay(s.date, day) && s.status !== "Cancelled",
+          );
+          const past = day < TODAY;
+          const open = past ? list.filter((s) => s.status !== "Reported") : [];
+          const r = list.filter((s) => s.status === "Reported").length;
+          // inside the 48-hour reporting window the report is due, not missing
+          const a = open.filter((s) => daysSince(s.date) <= 1).length;
+          const x = open.length - a;
+          return {
+            day,
+            n: list.length,
+            r,
+            a,
+            x,
+            u: list.length - r - a - x,
+            today: sameDay(day, TODAY),
+            thisWeek: i >= 7,
+          };
+        });
+      }
+      function ledgerCard() {
+        const rows = weekLedger();
+        const tot = rows.reduce(
+          (t, d) => ({ n: t.n + d.n, r: t.r + d.r, a: t.a + d.a, x: t.x + d.x, u: t.u + d.u }),
+          { n: 0, r: 0, a: 0, x: 0, u: 0 },
+        );
+        const max = Math.max(1, ...rows.map((d) => d.n));
+        const unit = Math.min(18, Math.floor(96 / max));
+        const seg = (n, cls) =>
+          n ? `<i class="${cls}" style="height:${n * unit - 2}px"></i>` : "";
+        const col = (d) => `<div class="lday ${d.today ? "today" : ""}">
+            <div class="lstack" style="height:${max * unit}px">${seg(d.r, "r")}${seg(d.a, "a")}${seg(d.x, "x")}${seg(d.u, "u")}</div>
+            <div class="lbl"><b>${DOW[d.day.getDay()]} ${d.day.getDate()}</b><br>${
+              d.today ? "today" : d.day < TODAY ? (d.n ? `${d.r} of ${d.n} in` : "—") : d.n ? d.n + " planned" : "—"
+            }</div>
+          </div>`;
+        const stat = (v, lbl, cls) =>
+          `<div><div class="bignum ${cls || ""}">${v}</div><div class="tiny muted">${lbl}</div></div>`;
+        return `<div class="card" style="margin-bottom:20px">
+      <div class="card-h"><h3 class="grow">Expected vs. received</h3>
+        <span class="small muted">Last two school weeks · ${fmt(rows[0].day, "short")} – ${fmt(rows[9].day, "short")}</span></div>
+      <div class="card-b">
+        <div class="ledger-sum">
+          ${stat(tot.n, "sessions on the calendar")}
+          ${stat(tot.r, "reports received", "ok")}
+          ${stat(tot.a, "reports due, inside 48 hours", tot.a ? "warn" : "")}
+          <div>${stat(tot.x, "missing, past 48 hours", tot.x ? "crit" : "")}
+            ${tot.x ? `<button class="btn ghost sm" style="margin:2px 0 0 -10px" onclick="document.getElementById('needs').scrollIntoView({behavior:'smooth',block:'start'})">See who</button>` : ""}</div>
+          ${stat(tot.u, "still to run")}
+        </div>
+        <div class="ledger-weeks">
+          <div><div class="eyebrow" style="margin-bottom:8px">Last week</div><div class="ledger-days">${rows.slice(0, 5).map(col).join("")}</div></div>
+          <div><div class="eyebrow" style="margin-bottom:8px">This week</div><div class="ledger-days">${rows.slice(5).map(col).join("")}</div></div>
+        </div>
+        <div class="legend" style="margin-top:12px"><span><i style="background:#23a64a"></i>Report received</span><span><i style="background:#f0a020"></i>Report due (within 48 hours)</span><span><i style="background:var(--red)"></i>Expected, no report</span><span><i style="background:var(--fill-sec)"></i>Still to run</span></div>
+      </div>
+      <div class="card-b tight" style="border-top:0.5px solid var(--sep);display:flex;gap:10px;align-items:center">
+        <span style="color:var(--accent-text);width:16px;height:16px;flex:none">${ic("bell")}</span>
+        <p class="tiny muted grow">Every session is on the calendar, so a missing report shows up here by itself. Nobody has to count forms. Mentors get reminders 2, 24 and 48 hours after a session, and their regional manager is copied at 72 hours.</p>
+        <button class="btn sm" onclick="state.tab.c13='notify';go('c13')">Reminder rules</button>
+      </div>
+    </div>`;
+      }
+
+      /* ---------- student surveys (imported, never named) ---------- */
+      let SURVEYS = [
+        { school: "sc1", term: "2025–26 pre/post", source: "Qualtrics", responses: 46, pre: 2.8, post: 3.6, improved: 40, imported: d(2026, 6, 4) },
+        { school: "sc2", term: "2025–26 pre/post", source: "Qualtrics", responses: 31, pre: 3.0, post: 3.5, improved: 25, imported: d(2026, 6, 4) },
+        { school: "sc3", term: "2025–26 pre/post", source: "SurveyMonkey", responses: 38, pre: 2.7, post: 3.5, improved: 33, imported: d(2026, 6, 2) },
+        { school: "sc4", term: "2025–26 pre/post", source: "Qualtrics", responses: 22, pre: 3.1, post: 3.6, improved: 18, imported: d(2026, 6, 4) },
+        { school: "sc5", term: "2025–26 pre/post", source: "Qualtrics", responses: 41, pre: 2.9, post: 3.4, improved: 34, imported: d(2026, 6, 5) },
+        { school: "sc6", term: "2025–26 pre/post", source: "Google Forms", responses: 19, pre: 3.2, post: 3.7, improved: 16, imported: d(2026, 6, 8) },
+        { school: "sc7", term: "2025–26 pre/post", source: "Qualtrics", responses: 30, pre: 2.6, post: 3.4, improved: 26, imported: d(2026, 6, 3) },
+        { school: "sc9", term: "2025–26 pre/post", source: "SurveyMonkey", responses: 27, pre: 2.9, post: 3.5, improved: 23, imported: d(2026, 6, 9) },
+        { school: "sc1", term: "Fall 2026 pre-survey", source: "Qualtrics", responses: 44, pre: 2.9, post: null, improved: null, imported: d(2026, 8, 24) },
+        { school: "sc3", term: "Fall 2026 pre-survey", source: "SurveyMonkey", responses: 35, pre: 2.8, post: null, improved: null, imported: d(2026, 8, 21) },
+      ];
+      const surveysInScope = (term) =>
+        SURVEYS.filter(
+          (v) =>
+            (state.region === "All" || school(v.school).region === state.region) &&
+            (!term || v.term === term),
+        );
+
+      function impactNumbers() {
+        const rep = SESSIONS.filter(inScope).filter((s) => s.status === "Reported");
+        const att = rep.reduce((n, s) => n + report(s.id).attended, 0);
+        const byP = PILLARS.map((p) => {
+          const l = rep.filter((s) => pillarOf(s.lesson) === p);
+          return { p, n: l.length, att: l.reduce((n, s) => n + report(s.id).attended, 0) };
+        });
+        const sv = surveysInScope("2025–26 pre/post");
+        const responses = sv.reduce((n, v) => n + v.responses, 0);
+        const improved = sv.reduce((n, v) => n + v.improved, 0);
+        return {
+          rep,
+          att,
+          byP,
+          schools: new Set(rep.map((s) => s.school)).size,
+          states: new Set(rep.map((s) => school(s.school).st)).size,
+          mentors: new Set(rep.map((s) => s.mentor)).size,
+          responses,
+          improvedPct: pct(improved, responses),
+        };
+      }
+      function impactText(k) {
+        const where =
+          state.region === "All" ? "" : ` in the ${state.region} region`;
+        return `This term, ${k.mentors} HealthCorps near-peer mentors delivered ${k.rep.length} sessions in ${k.schools} schools across ${k.states} ${k.states === 1 ? "state" : "states"}${where}, adding up to ${k.att.toLocaleString()} student attendances. Sessions covered mental health (${k.byP[0].n}), nutrition (${k.byP[1].n}) and physical activity (${k.byP[2].n}).${k.responses ? ` In last year's pre/post surveys, ${k.improvedPct}% of ${k.responses} responding teens improved in at least one targeted health behavior.` : ""}`;
+      }
+      function copyImpact() {
+        const text = impactText(impactNumbers());
+        const done = () => toast("Summary copied, ready to paste into a grant report");
+        if (navigator.clipboard && window.isSecureContext)
+          navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+        else fallbackCopy(text, done);
+      }
+      function fallbackCopy(text, done) {
+        const t = document.createElement("textarea");
+        t.value = text;
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (e) {
+          toast("Select the summary text to copy it");
+        }
+        t.remove();
+      }
+
+      function impactBody() {
+        const k = impactNumbers();
+        const maxP = Math.max(1, ...k.byP.map((x) => x.att));
+        const states = [...new Set(SCHOOLS.filter((s) => state.region === "All" || s.region === state.region).map((s) => s.st))];
+        return `
+        <div class="cols cols-4">
+          ${kpi({ cap: "Sessions delivered", v: k.rep.length, d: "With a submitted report", icon: "cal" })}
+          ${kpi({ cap: "Attendances", v: k.att.toLocaleString(), d: "Sum of reported attendance", icon: "users" })}
+          ${kpi({ cap: "Schools served", v: k.schools, d: `${k.states} ${k.states === 1 ? "state" : "states"} · ${k.mentors} mentors`, icon: "bank" })}
+          ${kpi({ cap: "Teens improving", v: k.responses ? k.improvedPct + "%" : "—", d: k.responses ? `In 1+ targeted behavior · ${k.responses} surveyed` : "No survey results imported", icon: "spark", act: "state.view.c11='survey';render()" })}
+        </div>
+        <div class="card">
+          <div class="card-h"><h3 class="grow">Ready-to-paste summary</h3>
+            <button class="btn sm" onclick="copyImpact()">${ic("copy")} Copy</button></div>
+          <div class="card-b"><div class="copybox">${esc(impactText(k))}</div>
+            <p class="tiny muted" style="margin-top:8px">Written from the live numbers on this page, so it's current the moment a report comes in. Region and date range follow the filters.</p></div>
+        </div>
+        <div class="cols cols-2">
+          <div class="card">
+            <div class="card-h"><h3 class="grow">By pillar</h3><span class="tiny muted">student attendances</span></div>
+            <div class="card-b"><div class="bars">${k.byP
+              .map(
+                (x) => `<div class="barrow"><span class="small">${x.p}</span>
+              <div class="track"><i style="width:${Math.round((x.att / maxP) * 100)}%;background:${{ m: "#d61aae", g: "#14a845", b: "#2a6fd6" }[PILLAR_TONE[x.p]]}"></i></div>
+              <span class="val">${x.att}</span></div>`,
+              )
+              .join("")}</div>
+              <p class="tiny muted" style="margin-top:12px">${k.byP.map((x) => `${x.p}: ${plural(x.n, "session")}`).join(" · ")}</p></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3 class="grow">By state</h3></div>
+            <div class="tw"><table class="t"><thead><tr><th>State</th><th>Schools</th><th>Sessions</th><th>Attendances</th></tr></thead>
+              <tbody>${states
+                .map((st) => {
+                  const r = k.rep.filter((s) => school(s.school).st === st);
+                  return `<tr><td class="t1">${st}</td><td class="n">${new Set(r.map((s) => s.school)).size}</td><td class="n">${r.length}</td><td class="n">${r.reduce((n, s) => n + report(s.id).attended, 0)}</td></tr>`;
+                })
+                .join("")}</tbody></table></div>
+          </div>
+        </div>`;
+      }
+
+      function surveyBody() {
+        const rows = surveysInScope();
+        const last = rows.filter((v) => v.post != null);
+        const resp = last.reduce((n, v) => n + v.responses, 0);
+        const impr = last.reduce((n, v) => n + v.improved, 0);
+        const avg = (key) =>
+          resp
+            ? (last.reduce((n, v) => n + v[key] * v.responses, 0) / resp).toFixed(1)
+            : "—";
+        return `
+        <div class="cols cols-4">
+          ${kpi({ cap: "Responses imported", v: rows.reduce((n, v) => n + v.responses, 0), d: "All surveys in scope", icon: "upload" })}
+          ${kpi({ cap: "Schools with results", v: new Set(rows.map((v) => v.school)).size, d: "At least one survey imported", icon: "bank" })}
+          ${kpi({ cap: "Healthy-habits score", v: `${avg("pre")} → ${avg("post")}`, d: "2025–26 pre to post, out of 5", icon: "chart" })}
+          ${kpi({ cap: "Improved", v: resp ? pct(impr, resp) + "%" : "—", d: "In 1+ targeted behavior", icon: "spark", tone: "ok" })}
+        </div>
+        <div class="card">
+          <div class="card-h"><h3 class="grow">Imported survey results</h3>
+            <button class="btn sm pri" onclick="surveyImportModal()">${ic("upload")} Import results</button></div>
+          <div class="tw"><table class="t"><thead><tr><th>School</th><th>Survey</th><th>Source</th><th>Responses</th><th>Pre</th><th>Post</th><th>Improved</th><th>Imported</th></tr></thead>
+            <tbody>${rows
+              .slice()
+              .sort((a, b) => b.imported - a.imported)
+              .map(
+                (v) => `<tr><td class="t1">${esc(school(v.school).name)}</td><td class="t2">${esc(v.term)}</td><td class="t2">${esc(v.source)}</td>
+              <td class="n">${v.responses}</td><td class="n">${v.pre.toFixed(1)}</td><td class="n">${v.post != null ? v.post.toFixed(1) : "—"}</td>
+              <td class="n">${v.improved != null ? pct(v.improved, v.responses) + "%" : '<span class="chip mute">Pending post</span>'}</td>
+              <td class="n t2">${fmt(v.imported, "short")}</td></tr>`,
+              )
+              .join("")}</tbody></table></div>
+          <div class="card-b" style="border-top:0.5px solid var(--sep)">
+            <p class="tiny muted">Students don't sign in to Mentor Hub in phase 1. They keep answering in the survey tool, and staff bring the export here, so attendance, reports and outcomes sit in one database. Names are dropped on import; results are kept by school and grade only.</p></div>
+        </div>`;
+      }
+
+      function surveyImportModal() {
+        const sv = state.svImport || (state.svImport = { src: "Qualtrics", school: "", term: "Fall 2026 pre-survey", file: null });
+        const schools = SCHOOLS.filter(
+          (s) => state.region === "All" || s.region === state.region,
+        );
+        openModal(`
+    <div class="modal-h"><h2>Import survey results</h2>
+      <div class="small muted">Upload the export from your survey tool. Nothing changes for students.</div></div>
+    <div class="modal-b stack-s">
+      <div class="cols cols-2" style="gap:12px">
+        <div class="field"><label>Survey tool</label><select class="inp" id="sv-src" onchange="state.svImport.src=this.value">${["Qualtrics", "SurveyMonkey", "Google Forms", "Other CSV"].map((x) => `<option ${sv.src === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+        <div class="field"><label>Survey</label><select class="inp" id="sv-term" onchange="state.svImport.term=this.value">${["Fall 2026 pre-survey", "2025–26 pre/post"].map((x) => `<option ${sv.term === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label>School</label><select class="inp" id="sv-school" onchange="state.svImport.school=this.value">
+        <option value="">Choose a school</option>${schools.map((s) => `<option value="${s.id}" ${sv.school === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>Export file</label>
+        ${
+          sv.file
+            ? `<div class="alert ok" style="margin:0">${ic("file", "ic")}<div class="txt"><b>${esc(sv.file.name)}</b> · ${sv.file.rows} responses found</div><button class="btn sm" onclick="state.svImport.file=null;surveyImportModal()">Replace</button></div>`
+            : `<div class="drop" onclick="svPickFile()">${ic("upload", "ic")}<div style="font-weight:600;font-size:13.5px;margin-top:4px">Choose the CSV export</div><div class="tiny muted">Or drag it here</div></div>`
+        }
+      </div>
+      ${
+        sv.file
+          ? `<div class="card" style="box-shadow:none;border:0.5px solid var(--sep)"><div class="tw"><table class="t">
+        <thead><tr><th>Column in file</th><th>Saved as</th></tr></thead><tbody>
+        <tr><td class="t2">Q1_grade</td><td>Grade</td></tr>
+        <tr><td class="t2">Q4_sleep_hours</td><td>Sleep · targeted behavior</td></tr>
+        <tr><td class="t2">Q7_fruit_veg_servings</td><td>Nutrition · targeted behavior</td></tr>
+        <tr><td class="t2">Q9_active_days</td><td>Physical activity · targeted behavior</td></tr>
+        <tr><td class="t2">RespondentName</td><td><span class="chip mute">${ic("lock", "ext")} Not imported</span></td></tr>
+        </tbody></table></div></div>`
+          : ""
+      }
+      <div class="field-err" id="sv-err"></div>
+    </div>
+    ${modalFoot(sv.file ? `Import ${sv.file.rows} responses` : "Import", "doSurveyImport()")}`);
+      }
+      function svPickFile() {
+        state.svImport.school = val("sv-school") || state.svImport.school;
+        state.svImport.file = {
+          name: slug(state.svImport.term) + "-export.csv",
+          rows: 28 + (SURVEYS.length % 5) * 3,
+        };
+        surveyImportModal();
+      }
+      function doSurveyImport() {
+        const sv = state.svImport;
+        sv.school = val("sv-school");
+        const err = document.getElementById("sv-err");
+        if (!sv.school) {
+          err.textContent = "Choose which school these results belong to.";
+          document.getElementById("sv-school").classList.add("err");
+          return;
+        }
+        if (!sv.file) {
+          err.textContent = "Choose the CSV export to import.";
+          return;
+        }
+        const pre = sv.term.startsWith("Fall");
+        SURVEYS.push({
+          school: sv.school,
+          term: sv.term,
+          source: sv.src,
+          responses: sv.file.rows,
+          pre: 2.9,
+          post: pre ? null : 3.5,
+          improved: pre ? null : Math.round(sv.file.rows * 0.84),
+          imported: TODAY,
+        });
+        AUDIT.unshift([
+          "Just now",
+          STAFF.find((s) => s.id === state.me).name,
+          "Imported survey results",
+          school(sv.school).name + " · " + sv.file.rows + " responses",
+        ]);
+        const n = sv.file.rows,
+          nm = school(sv.school).name;
+        state.svImport = null;
+        closeModal();
+        state.view.c11 = "survey";
+        toast(`Imported ${n} responses for ${nm}`);
+        render();
+      }
+
+      /* ---------- settings: security & privacy ---------- */
+      function securityTab() {
+        const row = (t, d) =>
+          `<div class="sec-row">${ic("tick")}<div><div style="font-weight:600">${t}</div><div class="tiny muted">${d}</div></div></div>`;
+        return `
+      <div class="cols cols-60">
+        <div class="stack-s">
+          <div class="card">
+            <div class="card-h"><h3 class="grow">Sign-in</h3></div>
+            <div class="card-b stack-s">
+              <div class="spread"><div><div style="font-weight:600">Multi-factor authentication</div><div class="tiny muted">Required for every staff and mentor account</div></div><span class="chip ok">${ic("lock", "ext")} Required</span></div>
+              <div class="spread"><div><div style="font-weight:600">Staff sign-in</div><div class="tiny muted">Single sign-on with existing HealthCorps Microsoft accounts</div></div><span class="chip ok">On</span></div>
+              <div class="spread"><div><div style="font-weight:600">Mentor sign-in</div><div class="tiny muted">Email or phone with a one-time code. Nothing to install</div></div><span class="chip ok">On</span></div>
+              <div class="field"><label>Sign out idle sessions after</label>
+                <select class="inp" onchange="toast('Session timeout updated')"><option>30 minutes</option><option selected>12 hours on a mentor's own phone, 30 minutes elsewhere</option><option>24 hours</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3 class="grow">Student data (under 18)</h3></div>
+            <div class="card-b">
+              ${row("Encrypted at rest and in transit", "Every record, photo and file, including backups")}
+              ${row("No student names in phase 1", "Attendance is counted, not named. Survey imports drop names")}
+              ${row("Photos gated by media release", "A photo can't be approved for use outside the program until its release is confirmed")}
+              ${row("Access by assignment", "Mentors see their own schools; managers see their region")}
+              ${row("Every view is logged", "Photos, reports and message threads, with who opened them and when")}
+            </div>
+          </div>
+        </div>
+        <div class="stack-s">
+          <div class="card"><div class="card-b">
+            <span class="eyebrow">School networks</span>
+            <p class="small" style="margin-top:6px">Mentors use their own phones, so school firewalls don't affect phase 1. When school staff are added in a later phase, each district allow-lists a single web address. No app to install and no LMS dependency.</p>
+          </div></div>
+          <div class="card"><div class="card-b">
+            <span class="eyebrow">Why this is in phase 1</span>
+            <p class="small muted" style="margin-top:6px">HealthCorps works in more than 100 districts, each with its own review. Building these controls in from the start is far cheaper than adding them later, and it's what a district's counsel or a funder's compliance review will ask about first.</p>
+          </div></div>
+        </div>
+      </div>`;
+      }
+
+      /* audit trail shared by the new actions and the Settings tab */
+      const AUDIT = [
+        ["Today, 9:14 AM", "Dana Ruiz", "Viewed session photos", "Lincoln Middle School · Aug 19"],
+        ["Today, 8:52 AM", "Dana Ruiz", "Sent a reminder", "Jordan Okafor · report overdue"],
+        ["Today, 8:30 AM", "Ruth Delacroix", "Opened a message thread for HR review", "Mentor ↔ Southwest program team"],
+        ["Yesterday, 4:31 PM", "Ruth Delacroix", "Changed photo retention", "24 months → 24 months"],
+        ["Yesterday, 2:07 PM", "Dana Ruiz", "Reassigned a session", "East Valley Prep · Sep 3"],
+        ["Yesterday, 11:15 AM", "Leah Fontaine", "Pinned a community post", "HealthCorps HQ · welcome post"],
+        ["Aug 24, 11:40 AM", "Dana Ruiz", "Replied to a request", "Maya Chen · training gates"],
+        ["Aug 24, 9:05 AM", "Ruth Delacroix", "Imported survey results", "Lincoln Middle School · 44 responses"],
+        ["Aug 23, 9:02 AM", "Ruth Delacroix", "Published a policy version", "Media release v2.2"],
+      ];
+
+      /* ---------- mentor home: a glimpse of the national feed ---------- */
+      function corpsGlimpse() {
+        const me = mentor(state.me);
+        const latest = POSTS.filter(
+          (p) =>
+            !p.hidden &&
+            p.by !== state.me &&
+            (p.audience !== "region" || person(p.by).region === me.region),
+        )
+          .sort((a, b) => a.mins - b.mins)
+          .slice(0, 3);
+        return `<div class="card">
+      <div class="card-h"><h3 class="grow">From the Corps</h3>
+        <button class="btn sm" onclick="go('b10')">Open community</button></div>
+      ${latest
+        .map((p) => {
+          const who = person(p.by);
+          return `<div class="list-row clickable" style="align-items:flex-start" onclick="state.feed.filter='all';go('b10')">
+          ${avatar(p.by)}
+          <div class="grow">
+            <div class="small"><b style="font-weight:650">${esc(who.name)}</b> <span class="muted">· ${esc(who.hq ? "National team" : who.where)} · ${agoLabel(p.mins)}</span></div>
+            <div class="small" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px">${esc(p.text)}</div>
+            ${p.photos.length ? `<div class="tiny muted" style="margin-top:4px">${ic("image", "ext")} ${plural(p.photos.length, "photo")}</div>` : ""}
+          </div></div>`;
+        })
+        .join("")}
+    </div>`;
+      }
+    </script>
+
+    <script>
       /* ---------- C11 Reports & exports ---------- */
       SCREENS.c11 = () => {
-        const kind = state.view.c11 || "delivery";
+        const kind = state.view.c11 || "impact";
         const scoped = SESSIONS.filter(inScope);
         const rep = scoped.filter((s) => s.status === "Reported");
         const TYPES = [
+          ["impact", "Impact summary for grants"],
+          ["survey", "Student survey results"],
           ["delivery", "Session delivery summary"],
           ["reach", "Attendance & reach"],
           ["complete", "Report completeness"],
@@ -6926,10 +9122,16 @@
           </div>
         </div></div>
         <div class="card"><div class="card-b">
-          <p class="tiny muted">Grant reporting is why this program has budget for the platform. Ask the funder-facing team for a report they have already submitted, and build these exports to match it.</p>
+          <p class="tiny muted">Every number here comes straight from session reports and imported surveys, so a grant report no longer means rebuilding the dashboard by hand. We'll match the exports to a report HealthCorps has already submitted.</p>
         </div></div>
       </div>
       <div class="stack">
+        ${
+          kind === "impact"
+            ? impactBody()
+            : kind === "survey"
+              ? surveyBody()
+              : `
         <div class="cols cols-4">
           ${kpi({ cap: "Sessions in scope", v: scoped.length, d: state.region === "All" ? "All regions" : state.region, icon: "cal" })}
           ${kpi({ cap: "Reports in", v: rep.length, d: `${pct(rep.length, scoped.filter((s) => ["Reported", "Delivered"].includes(s.status)).length)}% of delivered`, icon: "file" })}
@@ -6940,7 +9142,8 @@
           <div class="card-h"><h3 class="grow">${esc((TYPES.find((t) => t[0] === kind) || [])[1] || "")}</h3>
             <span class="small muted">${state.region === "All" ? "All regions" : state.region} · this term</span></div>
           <div class="tw">${table}</div>
-        </div>
+        </div>`
+        }
       </div>
     </div>`
         );
@@ -7048,6 +9251,7 @@
         const tab = state.tab.c13 || "users";
         const TABS = [
           ["users", "Users & roles"],
+          ["security", "Security & privacy"],
           ["regions", "Regions & districts"],
           ["notify", "Notification rules"],
           ["policies", "Policy documents"],
@@ -7081,7 +9285,9 @@
         <div class="card-b" style="border-top:1px solid var(--border-soft)">
           <p class="tiny muted">Regional managers and national administrators share one set of screens with a different data scope. Treating them as one role with a scope flag rather than two roles halves the permission surface.</p></div>
       </div>`
-        : tab === "notify"
+        : tab === "security"
+          ? securityTab()
+          : tab === "notify"
           ? `
       <div class="card">
         <div class="card-h"><h3 class="grow">Notification rules</h3><span class="small muted">Timing is configurable so a cadence change is not a developer ticket</span></div>
@@ -7099,48 +9305,14 @@
             ? `
       <div class="cols cols-2">
         ${[
-          [
-            "Absorb LMS",
-            "Training completion",
-            "Connected",
-            "Syncing every 2 hours",
-            "ok",
-          ],
-          [
-            "BambooHR",
-            "HR records and paperwork",
-            "Connected",
-            "Read-only, nightly",
-            "ok",
-          ],
-          [
-            "Gusto",
-            "Payment details",
-            "Link out only",
-            "No API access on the current plan",
-            "warn",
-          ],
-          [
-            "Sterling",
-            "Background checks",
-            "Link out only",
-            "Status confirmed manually by staff",
-            "warn",
-          ],
-          [
-            "Google Calendar",
-            "Session feed",
-            "Connected",
-            "One-way subscribable feed",
-            "ok",
-          ],
-          [
-            "Twilio",
-            "SMS delivery",
-            "Connected",
-            "Reminders and escalations",
-            "ok",
-          ],
+          ["LearnUpon", "Training completion", "Connected", "Mentors keep training in LearnUpon; completion syncs every 2 hours", "ok"],
+          ["Microsoft 365", "Staff sign-in", "Connected", "Single sign-on with existing HealthCorps accounts", "ok"],
+          ["Qualtrics · SurveyMonkey", "Student survey results", "CSV import", "Phase 1 uploads exports; a direct API sync can follow", "info"],
+          ["Background checks", "Clearance status", "Link out only", "Status confirmed by staff; provider to confirm in the assessment", "warn"],
+          ["Google Calendar", "Session feed", "Connected", "One-way feed mentors can subscribe to", "ok"],
+          ["Twilio", "SMS delivery", "Connected", "Reminders and escalations", "ok"],
+          ["bill.com", "Mentor stipends", "Later phase", "Delivered, reported sessions could drive stipend payments", "mute"],
+          ["HR system", "Paperwork status", "To confirm", "From the vendor list HealthCorps operations is pulling together", "mute"],
         ]
           .map(
             ([n, d, st, note, tone]) => `
@@ -7164,6 +9336,9 @@
               <span class="hint">Photos are deleted automatically at the end of this period. Deletion is irreversible.</span></div>
             <div class="field"><label>Session report retention</label>
               <select class="inp"><option>3 years</option><option selected>7 years</option><option>Indefinite</option></select></div>
+            <div class="field"><label>Messages and community posts</label>
+              <select class="inp"><option>3 years</option><option selected>7 years</option><option>Indefinite</option></select>
+              <span class="hint">Kept for HR and compliance review. National admins can export any mentor's messages and posts.</span></div>
             <div class="field"><label>Who can view session photos</label>
               <select class="inp"><option selected>Assigned mentor and staff scoped to that region</option><option>Assigned mentor and all staff</option></select>
               <span class="hint">Access is scoped by assignment, never by seniority alone. Every view is logged.</span></div>
@@ -7206,44 +9381,7 @@
                   : `
       <div class="card"><div class="tw"><table class="t">
         <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th></tr></thead>
-        <tbody>${[
-          [
-            "Today, 9:14 AM",
-            "Dana Ruiz",
-            "Viewed session photos",
-            "Lincoln Middle School · Aug 19",
-          ],
-          [
-            "Today, 8:52 AM",
-            "Dana Ruiz",
-            "Sent a reminder",
-            "Jordan Okafor · report overdue",
-          ],
-          [
-            "Yesterday, 4:31 PM",
-            "Ruth Delacroix",
-            "Changed photo retention",
-            "24 months → 24 months",
-          ],
-          [
-            "Yesterday, 2:07 PM",
-            "Dana Ruiz",
-            "Reassigned a session",
-            "East Valley Prep · Sep 3",
-          ],
-          [
-            "Aug 24, 11:40 AM",
-            "Dana Ruiz",
-            "Replied to a request",
-            "Maya Chen · training gates",
-          ],
-          [
-            "Aug 23, 9:02 AM",
-            "Ruth Delacroix",
-            "Published a policy version",
-            "Media release v2.2",
-          ],
-        ]
+        <tbody>${AUDIT
           .map(
             ([w, who, a, rec]) =>
               `<tr><td class="n t2">${w}</td><td class="t1">${who}</td><td>${a}</td><td class="t2">${rec}</td></tr>`,
