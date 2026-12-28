@@ -1,49 +1,35 @@
 # HealthCorps Mentor Hub: prototype
 
-Clickable prototype of HealthCorps' mentor program platform, in HealthCorps'
-brand. Phase 1 covers HealthCorps staff and mentors. School staff and students
-come in later phases.
+Clickable prototype of HealthCorps' mentor platform, rebuilt in December 2026 from their full brief and the December 21 call. It replaces the earlier prototype, which came from a one-email brief and is still in git history.
 
-Single self-contained file: `mentor-hub.html`. No build step, no dependencies
-beyond Google Fonts.
+- Open locally: `open mentor-hub.html`. No build step.
+- Deployed on Vercel; `/` serves `mentor-hub.html`.
+- Nothing you enter is saved. Reload to reset.
+- Tests: `node tests/smoke.cjs`
 
-- Open locally: `open mentor-hub.html`
-- Deployed via Vercel; `vercel.json` rewrites `/` to `/mentor-hub.html`.
-- Switch between the mentor and staff views with **View as** at the bottom of
-  the sidebar. Nothing you enter is saved; reload to reset.
-- The mentor workspace works in a phone browser (under 760px wide), because
-  mentors use their phones and nothing needs installing.
+## Using it
+- **v1 / v2 / v3** at the top changes what the prototype shows. **What's in v1** opens the full list of what that version includes and leaves out.
+- **View as** switches between new mentor, mentor, program manager and national staff. School contact appears in v3.
+- Links remember the version, view and screen, for example `#v2/manager/supplies`.
 
-## Updated after the Dec 7, 2026 call
+## A good walkthrough
+1. Program manager, Schools, Roosevelt Middle School, Compare mentors, place Jordan.
+2. Open Jordan's checklist: fingerprinting and the school steps have appeared.
+3. Mentor, open the overdue report, send it.
+4. Program manager, Weekly review: the report is in, and still marked late.
+5. National staff, Program setup: turn on Workforce exposure for AZ, and it shows on Maya's next report.
 
-Changes driven by the call with Sarah Martin, Amy Braun and Bryce Baker:
-
-| They raised | Where it is in the prototype |
+## Where things live
+| File | What it holds |
 |---|---|
-| Mentors should feel part of one national movement, not a single school | **Community** feed (mentor and staff), with "From the Corps" on the mentor's Today page |
-| Field photos, shared social-media style, land with marketing and development | Photos from reports and posts go to the staff **Media library**, tagged by school, pillar and mentor |
-| Under-18 media releases | A photo can't be posted or submitted without the release confirmation, and can't be approved for outside use until staff confirm the release |
-| Know which sessions should have happened, without counting forms | **Expected vs. received** on the staff dashboard: two school weeks of sessions, reports in, reports due and reports missing |
-| Real-time impact numbers for grants | **Reports → Impact summary for grants**, including a ready-to-paste paragraph |
-| Student surveys (Qualtrics, SurveyMonkey) in the same database | **Reports → Student survey results**, with a CSV import that drops student names |
-| Leadership visibility into all communication (HR) | Messages and posts are marked as on the record; Hide keeps the post in the record; everything is in the audit log |
-| Minors' data, MFA, encryption, school firewalls | **Settings → Security & privacy** |
-| Keep LearnUpon, don't rebuild the LMS | Training completion syncs from LearnUpon (Settings → Integrations) |
-| Schools start in waves, August to October | Launch wave column on **Schools** |
-| TB tests in California | TB test row in mentor clearances (required only at California sites) |
-| Mentors use their phones; web app vs. native undecided | Mentor screens run in the phone browser |
+| `js/versions.js` | The only feature list. Move a feature by changing its `v`; the screens and the window both follow. |
+| `js/data.js` | Sample people and schools, and the rules for checklists, late reports and placement |
+| `js/content.js` | Sample curriculum, videos and FAQs |
+| `js/mentor.js`, `js/manager.js`, `js/national.js`, `js/later.js` | Screens |
 
-Later-phase items from the call are only signposted: stipends through bill.com,
-auto-tagging of photos, and drafted donor updates.
-
-## Assumptions to confirm with HealthCorps
-
-- Brand colors and fonts were read off healthcorps.org; HealthCorps hasn't
-  confirmed them. The site's display face is a custom Wix font, so Barlow
-  Semi Condensed stands in for it.
-- The magenta and blue are slightly darkened for buttons, so white text on them
-  meets WCAG AA contrast.
-- Program scale (about 300 mentors, 300 schools, 12 states) is as stated on the
-  call. The seed data covers only a slice of it, and the survey results and
-  feed posts are illustrative.
-- The launch-wave dates (Aug 3, Sep 14, Oct 5) are placeholders.
+## To confirm with HealthCorps
+- The v1 / v2 / v3 split is Catalytics' proposal.
+- Brand colors and fonts were read off healthcorps.org.
+- Reports count as late after two days, the supply approval limit is $150 and the stipend is $400. All three are placeholders.
+- Attendance is a headcount with an optional photo of the sign-in sheet, which can show students' names. Needs legal review.
+- Mentor and school counts (158 and 312) are sample figures near the brief's 150+ and 300+.
